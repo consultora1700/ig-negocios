@@ -1,0 +1,24 @@
+Sueldo bruto por empleado $1.485.220
+Costo empresa por empleado (cargas + aguinaldo) $2.043.415
+Sueldos 5 empleados $10.217.074
+Costos fijos (sueldos + luz + varios) $12.017.074
+De cada $100 vendidos quedan $10.00 para cubrir fijos
+PUNTO DE EQUILIBRIO venta/mes $120.110.681  por día (30) $4.003.689
+
+venta   $160.000.000  comisión  $17.600.000  iibb   $792.000  merma   $800.000  NETO   $3.990.926  recupero   7.5 meses  =  2.9 básicos
+venta   $150.000.000  comisión  $16.500.000  iibb   $742.500  merma   $750.000  NETO   $2.990.426  recupero  10.0 meses  =  2.2 básicos
+venta   $140.000.000  comisión  $15.400.000  iibb   $693.000  merma   $700.000  NETO   $1.989.926  recupero  15.1 meses  =  1.5 básicos
+venta   $130.000.000  comisión  $14.300.000  iibb   $643.500  merma   $650.000  NETO     $989.426  recupero  30.3 meses  =  0.7 básicos
+venta   $120.110.681  comisión  $13.212.175  iibb   $594.548  merma   $600.553  NETO           $0  recupero 28633115306666668.0 meses  =  0.0 básicos
+venta   $110.000.000  comisión  $12.100.000  iibb   $544.500  merma   $550.000  NETO  $-1.011.574  recupero   inf meses  = -0.7 básicos
+
+venta $160 M con merma 0.5 % -> NETO $3.990.926
+venta $160 M con merma 1.0 % -> NETO $3.190.926
+venta $160 M con merma 1.5 % -> NETO $2.390.926
+
+1 tiendas de $160 M -> $3.990.926
+2 tiendas de $160 M -> $7.981.853
+3 tiendas de $160 M -> $11.972.779
+4 tiendas de $160 M -> $15.963.706
+1 % de merma en $160 M = $1.600.000
+venta por día de una tienda de $160 M = $5.333.333
