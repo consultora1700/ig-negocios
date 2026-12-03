@@ -69,6 +69,7 @@ set.traverse((o) => {
   const brilla = !!(src.emissive && src.emissive.getHex() && !src.map);
   if (brilla) o.material.color = src.emissive.clone().multiplyScalar(1 + (src.emissiveIntensity || 0) * 0.3);
   MATS.push([o.material, o.material.color.clone(), brilla]); o.receiveShadow = true;
+  if (/^(copa|tronco|cantero)/.test(o.name) || /^(copa|tronco|cantero)/.test(o.parent?.name || "")) o.visible = false;
 });
 // vereda de enfrente (donde está la cámara) y pasto
 { const losa = tex(512, 512, (c, w, h) => { c.fillStyle = "#A39C90"; c.fillRect(0, 0, w, h); c.strokeStyle = "#8C857A"; c.lineWidth = 6; for (let i = 0; i <= 4; i++) { c.beginPath(); c.moveTo(i * 128, 0); c.lineTo(i * 128, h); c.stroke(); c.beginPath(); c.moveTo(0, i * 128); c.lineTo(w, i * 128); c.stroke(); } });
@@ -133,7 +134,7 @@ let PERSIANA;
   const caja = new THREE.Mesh(new RoundedBoxGeometry(1.15, 1.15, 0.3, 3, 0.05), carbon); caja.position.set(2.6, 3.6, 0.9); FACH.add(caja);
   [0.16, -0.16].forEach((z) => { const l = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.0 * 1073 / 2048), logoMat); l.position.set(2.6, 3.6, 0.9 + z); if (z < 0) l.rotation.y = Math.PI; FACH.add(l); });
   FACH.traverse((m) => { if (m.isMesh) { m.castShadow = !m.material.isMeshBasicMaterial; m.receiveShadow = true; } }); }
-const luzFrente = new THREE.PointLight("#FFF1DC", 0, 7, 1.5); luzFrente.position.set(FX - 0.6, 1.6, FZ + 1.2); scene.add(luzFrente);
+const luzFrente = new THREE.PointLight("#FFF1DC", 0, 7, 1.5); luzFrente.position.set(FX - 0.6, 3.0, FZ + 0.5); scene.add(luzFrente);
 const haloLogo = halo(FX - 0.6, 3.3, FZ + 0.4, 3.2, "#FF4A4A");
 export const marcaFrente = new THREE.Object3D(); marcaFrente.position.set(FX - 0.6, 3.9, FZ + 0.3); scene.add(marcaFrente);
 export const marcaPuerta = new THREE.Object3D(); marcaPuerta.position.set(FX - 0.6, 2.2, FZ + 0.6); scene.add(marcaPuerta);
@@ -195,7 +196,10 @@ function lote(nombre, items) {
 }
 { // piso de porcellanato, paredes grises claras, cielorraso blanco
   const g = new THREE.Group(); g.position.set(TX, 0, 0); scene.add(g);
-  const piso = new THREE.Mesh(new THREE.PlaneGeometry(TANCHO, TFONDO), new THREE.MeshStandardMaterial({ map: textura("assets/tex/Tiles101/Tiles101_Color.jpg", 5), roughnessMap: textura("assets/tex/Tiles101/Tiles101_Roughness.jpg", 5, false), roughness: 0.35, color: "#F2EEE6" }));
+  const losas = tex(512, 512, (c, w, h) => { c.fillStyle = "#E9E1D2"; c.fillRect(0, 0, w, h); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.fillStyle = `rgba(120,100,80,${0.02 + rnd(i * 4 + j) * 0.04})`; c.fillRect(i * 128 + 2, j * 128 + 2, 124, 124); }
+    c.strokeStyle = "#CFC6B6"; c.lineWidth = 3; for (let i = 0; i <= 4; i++) { c.beginPath(); c.moveTo(i * 128, 0); c.lineTo(i * 128, h); c.stroke(); c.beginPath(); c.moveTo(0, i * 128); c.lineTo(w, i * 128); c.stroke(); } });
+  losas.wrapS = losas.wrapT = THREE.RepeatWrapping; losas.repeat.set(TANCHO / 2.4, TFONDO / 2.4);
+  const piso = new THREE.Mesh(new THREE.PlaneGeometry(TANCHO, TFONDO), new THREE.MeshStandardMaterial({ map: losas, roughness: 0.28, metalness: 0.0 }));
   piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; g.add(piso);
   const pared = new THREE.MeshStandardMaterial({ color: "#E4E5E7", roughness: 0.9 });
   const fondo = new THREE.Mesh(new THREE.PlaneGeometry(TANCHO, TALTO), pared); fondo.position.set(0, TALTO / 2, -TFONDO / 2); g.add(fondo);
@@ -358,12 +362,12 @@ composer.addPass(grado);
 const PL = [
   // GANCHO: de noche, el cartel se enciende; Lucas en la puerta
   [T.gancho, "calle", [-1.2, 1.2, 12.5], [-3.4, 2.0, 8.2], [-5.6, 2.6, -1.7], [-5.8, 2.8, -1.7], 38, 0.0008, "noche"],
-  [T.pregunta, "calle", [-5.2, 1.55, 3.6], [-5.6, 1.6, 2.6], [-5.9, 1.45, -0.6], [-5.9, 1.5, -0.8], 34, 0.003, "lucasPuerta"],
+  [T.pregunta, "calle", [-4.6, 1.5, 6.4], [-5.0, 1.55, 5.2], [-5.9, 1.6, -1.0], [-5.9, 1.7, -1.2], 36, 0.002, "lucasPuerta"],
   // CAP. 1 — LO QUE PONÉS
-  [T.necesitas, "ofi", [OX + 0.34, MESA + 0.42, 0.52], [OX + 0.26, MESA + 0.34, 0.44], [OX + 0.05, MESA, 0.08], [OX + 0.05, MESA, 0.08], 36, 0.008, "escritura"],
+  [T.necesitas, "ofi", [OX + 0.22, MESA + 0.62, 0.62], [OX + 0.18, MESA + 0.55, 0.55], [OX + 0.04, MESA, 0.08], [OX + 0.04, MESA, 0.08], 36, 0.006, "escritura"],
   [T.aCambio, "tienda", [TX + 4.2, 3.0, 7.0], [TX + 3.2, 2.6, 6.2], [TX - 1.0, 0.8, -3.0], [TX - 1.2, 0.8, -3.5], 50, 0.0006, "armado"],
   [T.nadie, "tienda", [TX + 0.55, 1.25, -1.2], [TX + 0.6, 1.2, -2.0], [TX + 1.1, 0.95, -3.0], [TX + 1.1, 0.95, -3.6], 40, 0.006, "abierta"],
-  [T.vos, "tienda", [CAJA_X + 0.2, 1.75, CAJA_Z + 1.6], [CAJA_X + 0.5, 1.7, CAJA_Z + 1.2], [CAJA_X + 0.95, 1.2, CAJA_Z - 0.1], [CAJA_X + 0.95, 1.25, CAJA_Z - 0.1], 38, 0.004, "abierta"],
+  [T.vos, "tienda", [CAJA_X + 0.6, 1.8, CAJA_Z + 1.9], [CAJA_X + 0.75, 1.75, CAJA_Z + 1.5], [CAJA_X + 0.95, 1.3, CAJA_Z - 0.1], [CAJA_X + 0.95, 1.35, CAJA_Z - 0.1], 40, 0.004, "abierta"],
   // CAP. 2 — LA CUENTA DE UN MES
   [T.tomemos, "tienda", [TX + 0.3, 9.0, 3.5], [TX + 0.3, 9.6, 2.5], [TX + 0.1, 0, -0.2], [TX + 0.1, 0, -0.5], 52, 0.0003, "timelapse"],
   [T.once, "ofi", [OX + 0.0, MESA + 0.62, 0.42], [OX + 0.0, MESA + 0.56, 0.38], [OX + 0.0, MESA, 0.04], [OX + 0.0, MESA, 0.03], 36, 0.006, "ticket"],
@@ -371,14 +375,14 @@ const PL = [
   [T.luz, "tienda", [TX - 1.9, 1.45, 1.6], [TX - 2.4, 1.4, 0.4], [TX - 4.4, 1.2, -2.0], [TX - 4.4, 1.2, -2.8], 42, 0.003, "abierta"],
   [T.iibb, "ofi", [OX + 0.0, MESA + 0.58, 0.4], [OX + 0.0, MESA + 0.52, 0.36], [OX + 0.0, MESA, 0.04], [OX + 0.0, MESA, 0.02], 36, 0.006, "ticket"],
   [T.pierde, "tienda", [TX + 0.2, 1.3, -0.6], [TX + 0.4, 1.25, -1.6], [TX + 1.1, 0.95, -2.5], [TX + 1.1, 0.95, -3.3], 40, 0.006, "inventario"],
-  [T.quedan, "ofi", [OX + 0.0, MESA + 0.5, 0.36], [OX + 0.0, MESA + 0.4, 0.3], [OX + 0.0, MESA, -0.02], [OX + 0.0, MESA, -0.06], 36, 0.008, "ticket"],
+  [T.quedan, "ofi", [OX + 0.0, MESA + 0.5, 0.5], [OX + 0.0, MESA + 0.44, 0.46], [OX + 0.0, MESA, 0.12], [OX + 0.0, MESA, 0.1], 36, 0.008, "ticket"],
   // CAP. 3 — SI VENDE UN POCO MENOS
   [T.cap3, "tienda", [TX - 0.2, 2.4, 6.6], [TX - 0.2, 2.2, 5.6], [TX + 0.2, 1.0, -2.0], [TX + 0.2, 1.0, -2.5], 48, 0.0008, "menos"],
   [T.gratis, "calle", [-4.8, 1.4, 6.8], [-5.0, 1.6, 5.6], [-5.8, 2.4, -1.7], [-5.8, 2.6, -1.7], 36, 0.0015, "titila"],
-  [T.porque, "ofi", [OX + 0.0, MESA + 0.36, 0.26], [OX + 0.0, MESA + 0.32, 0.22], [OX + 0.0, MESA, 0.03], [OX + 0.0, MESA, 0.03], 34, 0.008, "billete"],
+  [T.porque, "ofi", [OX + 0.03, MESA + 0.6, 0.3], [OX + 0.03, MESA + 0.54, 0.26], [OX + 0.03, MESA, 0.03], [OX + 0.03, MESA, 0.03], 32, 0.006, "billete"],
   [T.punto, "tienda", [TX + 0.15, 1.15, -1.4], [TX + 0.25, 1.1, -2.0], [TX + 1.1, 1.0, -2.5], [TX + 1.1, 1.0, -3.2], 38, 0.006, "huecos"],
   // ¿POR QUÉ LA ABREN?
-  [T.entonces, "calle", [-1.0, 7.5, 16.0], [-2.5, 6.5, 13.0], [-5.2, 1.5, -1.6], [-5.4, 1.8, -1.6], 40, 0.0005, "noche"],
+  [T.entonces, "calle", [3.5, 9.0, 17.0], [0.5, 7.0, 14.0], [-5.2, 1.5, -1.6], [-5.4, 1.8, -1.6], 40, 0.0005, "noche2"],
   [T.pusiste, "ofi", [OX + 0.3, MESA + 0.42, 0.5], [OX + 0.22, MESA + 0.36, 0.42], [OX + 0.05, MESA, 0.08], [OX + 0.05, MESA, 0.08], 36, 0.008, "escritura"],
   [T.mitad, "ofi", [OX + 0.0, MESA + 0.62, 0.2], [OX + 0.0, MESA + 0.56, 0.16], [OX + 0.0, MESA, 0.05], [OX + 0.0, MESA, 0.05], 40, 0.004, "mapa"],
   // MÉTODO
@@ -441,8 +445,8 @@ function recibosAt(t) {
 function billeteAt(t) {
   const corte = t >= T.cien + 0.3; [0, 1].forEach((k) => dibujar(BILLETE[k], String(k) + corte, (g, w, h) => {
     const W2 = 1000; g.save(); g.translate(k ? -900 : 0, 0);
-    g.fillStyle = "#B9C7D9"; g.fillRect(0, 0, W2, h); g.fillStyle = "#9FB1C8"; g.fillRect(16, 16, W2 - 32, h - 32); g.fillStyle = "#DCE5EF"; g.beginPath(); g.ellipse(W2 * 0.72, h / 2, 110, 140, 0, 0, 7); g.fill();
-    g.fillStyle = "#2E4A6B"; g.font = F(900, 150); g.fillText("100", 50, 190); g.font = F(800, 36); g.fillText("BILLETE DE EJEMPLO", 54, 260); g.strokeStyle = "#5E7C9A"; g.lineWidth = 4; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(W2 * 0.72, h / 2, 30 + i * 13, 0, 7); g.stroke(); }
+    g.fillStyle = "#6F8FB8"; g.fillRect(0, 0, W2, h); g.fillStyle = "#4F74A3"; g.fillRect(16, 16, W2 - 32, h - 32); g.fillStyle = "#C9D8EA"; g.beginPath(); g.ellipse(W2 * 0.72, h / 2, 110, 140, 0, 0, 7); g.fill();
+    g.fillStyle = "#FFFFFF"; g.font = F(900, 150); g.fillText("100", 50, 190); g.font = F(800, 36); g.fillText("BILLETE DE EJEMPLO", 54, 260); g.strokeStyle = "#2E4A6B"; g.lineWidth = 4; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(W2 * 0.72, h / 2, 30 + i * 13, 0, 7); g.stroke(); }
     g.restore(); if (corte) { g.strokeStyle = "rgba(0,0,0,.35)"; g.setLineDash([10, 8]); g.lineWidth = 4; g.beginPath(); g.moveTo(k ? 2 : w - 2, 0); g.lineTo(k ? 2 : w - 2, h); g.stroke(); g.setLineDash([]); }
   }));
 }
@@ -485,7 +489,7 @@ export function render(t, oscuro = 0) {
   const titila = escn === "titila" ? (Math.sin(t * 31) > 0.2 || (t - t0) > 1.6 ? 0.25 : 1) * (0.6 + 0.4 * Math.sin(t * 7)) : 1;
   const cierra = escn === "cierra" ? eo((t - t0 - 0.6) / 2.2) : 0;
   logoMat.color.setScalar(mix(0.18, 1, encendido) * titila); haloLogo.material.opacity = encendido * titila * 0.55; haloLogo.visible = calle;
-  luzFrente.intensity = calle ? 6 * encendido * titila : 0;
+  luzFrente.intensity = calle ? 3 * encendido * titila : 0;
   PERSIANA.position.y = 1.25 + (1 - cierra) * 2.45; PERSIANA.visible = cierra > 0.001;
   FAROLES.forEach(([p, h]) => { p.intensity = n * 14; h.material.opacity = n; h.visible = n > 0.01; });
   VENT.opacity = n * 0.95;
@@ -510,7 +514,7 @@ export function render(t, oscuro = 0) {
   HUECO_LOTES.forEach((im) => (im.visible = arma > 0.98 && escn !== "huecos"));
   if (HUECOS.length) marcaHueco.position.set(HUECOS[0][0] + 0.2, HUECOS[0][1] + 0.18, HUECOS[0][2]);
   const nocheTienda = escn === "inventario" ? 0.55 : 0; const parpadeo = escn === "menos" && t >= T.v120 ? (Math.sin(t * 40) > 0.6 ? 0.4 : 1) : 1;
-  luzTienda.forEach((p) => (p.intensity = tienda ? 9 * (1 - nocheTienda) * mix(0.3, 1, arma) * parpadeo : 0)); solTienda.intensity = tienda ? 1.2 * (1 - nocheTienda) * parpadeo : 0;
+  luzTienda.forEach((p) => (p.intensity = tienda ? 5 * (1 - nocheTienda) * mix(0.3, 1, arma) * parpadeo : 0)); solTienda.intensity = tienda ? 0.9 * (1 - nocheTienda) * parpadeo : 0;
   tubosMat.color.setScalar(tienda ? (1 - nocheTienda * 0.8) * parpadeo : 1);
   // --- escritorio: qué hay sobre la mesa ---
   ESCRITURA.mesh.visible = escn === "escritura"; casita.visible = llave.visible = escn === "escritura";
@@ -538,16 +542,16 @@ export function render(t, oscuro = 0) {
   cam.position.copy(cp); cam.fov = P[6]; cam.aspect = W / H; cam.updateProjectionMatrix(); cam.lookAt(cm);
   // --- luz y ambiente ---
   scene.environment = calle ? ENV_NOCHE : ENV_OFI;
-  scene.environmentIntensity = calle ? 0.35 : tienda ? 0.55 * (1 - nocheTienda) : 0.7;
+  scene.environmentIntensity = calle ? 0.35 : tienda ? 0.3 * (1 - nocheTienda) : 0.7;
   const tinte = new THREE.Color().setRGB(0.42, 0.48, 0.72);
   MATS.forEach(([m, c, brilla]) => { m.color.copy(c); if (!brilla) m.color.multiply(tinte); else m.color.multiplyScalar(2.5); });
-  hemi.intensity = calle ? 0.15 : tienda ? 0.35 : 0.2;
+  hemi.intensity = calle ? 0.15 : tienda ? 0.25 : 0.2;
   sol.intensity = ofi ? 2.4 : 0; if (ofi) { sol.target.position.set(OX, 0.8, 0); sol.position.set(OX - 4, 6.8, 3); Object.assign(sol.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2 }); sol.shadow.camera.updateProjectionMatrix(); sol.color.set("#FFE2BC"); }
   lamparaLuz.intensity = ofi ? 2.5 : 0;
   cielo.setRGB(0.02, 0.035, 0.09);
-  renderer.toneMappingExposure = calle ? 1.25 : ofi ? 1.05 : 1.0;
+  renderer.toneMappingExposure = calle ? 1.25 : ofi ? 1.05 : 0.88;
   bokeh.uniforms.focus.value = cam.position.distanceTo(cm); bokeh.uniforms.aperture.value = P[7]; bokeh.uniforms.maxblur.value = 0.014;
-  bloom.strength = calle ? 0.45 : tienda ? 0.22 : 0.15;
+  bloom.strength = calle ? 0.45 : tienda ? 0.06 : 0.12;
   grado.uniforms.vin.value = calle ? 0.75 : 0.45; grado.uniforms.oscuro.value = oscuro; grado.uniforms.noche.value = n;
   grado.uniforms.gris.value = escn === "menos" ? clamp((160e6 - ventaAt(t)) / 40e6) : escn === "titila" ? 0.6 : 0;
   composer.render();
