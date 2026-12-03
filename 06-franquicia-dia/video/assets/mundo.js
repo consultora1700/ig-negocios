@@ -364,7 +364,7 @@ const PL = [
   [T.gancho, "calle", [-1.2, 1.2, 12.5], [-3.4, 2.0, 8.2], [-5.6, 2.6, -1.7], [-5.8, 2.8, -1.7], 38, 0.0008, "noche"],
   [T.pregunta, "calle", [-4.6, 1.5, 6.4], [-5.0, 1.55, 5.2], [-5.9, 1.6, -1.0], [-5.9, 1.7, -1.2], 36, 0.002, "lucasPuerta"],
   // CAP. 1 — LO QUE PONÉS
-  [T.necesitas, "ofi", [OX + 0.22, MESA + 0.62, 0.62], [OX + 0.18, MESA + 0.55, 0.55], [OX + 0.04, MESA, 0.08], [OX + 0.04, MESA, 0.08], 36, 0.006, "escritura"],
+  [T.necesitas, "ofi", [OX + 0.12, MESA + 0.7, 0.7], [OX + 0.08, MESA + 0.62, 0.62], [OX + 0.02, MESA, 0.1], [OX + 0.02, MESA, 0.1], 36, 0.005, "escritura"],
   [T.aCambio, "tienda", [TX + 4.2, 3.0, 7.0], [TX + 3.2, 2.6, 6.2], [TX - 1.0, 0.8, -3.0], [TX - 1.2, 0.8, -3.5], 50, 0.0006, "armado"],
   [T.nadie, "tienda", [TX + 0.55, 1.25, -1.2], [TX + 0.6, 1.2, -2.0], [TX + 1.1, 0.95, -3.0], [TX + 1.1, 0.95, -3.6], 40, 0.006, "abierta"],
   [T.vos, "tienda", [CAJA_X + 0.6, 1.8, CAJA_Z + 1.9], [CAJA_X + 0.75, 1.75, CAJA_Z + 1.5], [CAJA_X + 0.95, 1.3, CAJA_Z - 0.1], [CAJA_X + 0.95, 1.35, CAJA_Z - 0.1], 40, 0.004, "abierta"],
@@ -379,7 +379,7 @@ const PL = [
   // CAP. 3 — SI VENDE UN POCO MENOS
   [T.cap3, "tienda", [TX - 0.2, 2.4, 6.6], [TX - 0.2, 2.2, 5.6], [TX + 0.2, 1.0, -2.0], [TX + 0.2, 1.0, -2.5], 48, 0.0008, "menos"],
   [T.gratis, "calle", [-4.8, 1.4, 6.8], [-5.0, 1.6, 5.6], [-5.8, 2.4, -1.7], [-5.8, 2.6, -1.7], 36, 0.0015, "titila"],
-  [T.porque, "ofi", [OX + 0.03, MESA + 0.6, 0.3], [OX + 0.03, MESA + 0.54, 0.26], [OX + 0.03, MESA, 0.03], [OX + 0.03, MESA, 0.03], 32, 0.006, "billete"],
+  [T.porque, "ofi", [OX + 0.03, MESA + 0.85, 0.32], [OX + 0.03, MESA + 0.78, 0.28], [OX + 0.03, MESA, 0.03], [OX + 0.03, MESA, 0.03], 32, 0.004, "billete"],
   [T.punto, "tienda", [TX + 0.15, 1.15, -1.4], [TX + 0.25, 1.1, -2.0], [TX + 1.1, 1.0, -2.5], [TX + 1.1, 1.0, -3.2], 38, 0.006, "huecos"],
   // ¿POR QUÉ LA ABREN?
   [T.entonces, "calle", [3.5, 9.0, 17.0], [0.5, 7.0, 14.0], [-5.2, 1.5, -1.6], [-5.4, 1.8, -1.6], 40, 0.0005, "noche2"],
@@ -520,7 +520,7 @@ export function render(t, oscuro = 0) {
   ESCRITURA.mesh.visible = escn === "escritura"; casita.visible = llave.visible = escn === "escritura";
   casita.position.set(OX + 0.2, MESA, 0.0); casita.rotation.y = -0.5; llave.position.set(OX - 0.12, MESA + 0.003, 0.2); llave.rotation.y = 0.7;
   const baja = (ta) => { const d = t - ta; return d < -0.35 || d > 0.6 ? 1 : d < 0 ? 1 - eo((d + 0.35) / 0.35) : d < 0.25 ? 0 : eo((d - 0.25) / 0.35); };
-  sello.visible = escn === "escritura" && t < T.aCambio; sello.position.set(OX + 0.06, MESA + 0.16 * baja(T.casa + 0.35), 0.13);
+  sello.visible = escn === "escritura" && t > T.casa - 0.4 && t < T.aCambio; sello.position.set(OX + 0.06, MESA + 0.16 * baja(T.casa + 0.35), 0.13);
   TICKET.mesh.visible = escn === "ticket"; RECIBOS.forEach((L) => (L.mesh.visible = escn === "recibos" || escn === "ticket"));
   RECIBOS.forEach((L, k) => { L.mesh.position.set(OX - 0.33 + k * 0.012, MESA + 0.0015 + k * 0.0004, 0.2 - k * 0.006); if (escn === "recibos") { const ap = eo((t - T.empleados - 0.15 - k * 0.22) / 0.3); L.mesh.position.y += (1 - ap) * 0.12; L.mesh.visible = ap > 0.02; } });
   const enBill = escn === "billete"; billG.forEach((m) => (m.visible = enBill)); const sep = enBill ? eo((t - T.cien - 0.5) / 0.8) : 0;
