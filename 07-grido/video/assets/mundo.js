@@ -189,14 +189,9 @@ function recorrido(p, t, t0, pts, y = 0, fase = 0, mira = null) {
   pose(p, [["caminar", (t - t0) * 1.15 + fase, anda ? 1 : 0], ["parado", t + fase, anda ? 0 : 1]]);
 }
 export const lucasP = persona("vendedor");
-// uniforme de Grido: ropa teñida de azul y gorra con el logo
+// uniforme de Grido: ropa teñida de azul
 { lucasP.o.traverse((m) => { if (m.isMesh && /casualsuit/.test(m.material.name)) { m.material = m.material.clone(); m.material.color.set("#6F86FF"); } });
-  const cabeza = lucasP.o.getObjectByName("head"); const gorra = new THREE.Group(); cabeza.add(gorra);
-  const az = new THREE.MeshStandardMaterial({ color: AZG, roughness: 0.6 });
-  const copa = new THREE.Mesh(new THREE.SphereGeometry(0.105, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), az); copa.scale.set(1, 0.75, 1.08); gorra.add(copa);
-  const visera = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.01, 32, 1, false, -Math.PI / 2, Math.PI), az); visera.scale.set(1, 1, 0.9); visera.position.set(0, 0.0, 0.07); gorra.add(visera);
-  const lg = new THREE.Mesh(new THREE.PlaneGeometry(0.09, 0.09 * LR), new THREE.MeshBasicMaterial({ map: LOGO_B, transparent: true, toneMapped: false })); lg.position.set(0, 0.04, 0.108); lg.rotation.x = -0.35; gorra.add(lg);
-  gorra.position.set(0, 0.15, 0.01); gorra.rotation.x = 0.17; lucasP.gorra = gorra; }
+}
 export const marcaLucas = new THREE.Object3D(); scene.add(marcaLucas);
 const transeuntes = [persona("clienta"), persona("repartidor")];
 const FILA_CALLE = [persona("clienta"), persona("vecino"), persona("clienta"), persona("vecino")];
@@ -286,7 +281,7 @@ export const ROTULOS = lienzo(4096, 92); // nombres de los sabores en el borde d
     for (let j = 0; j < p.count; j++) { const vx = p.getX(j), vz = p.getZ(j); const u = vx / ((TW - 0.02) / 2), v = vz / ((TD - 0.02) / 2);
       const domo = (1 - Math.pow(Math.abs(u), 3)) * (1 - Math.pow(Math.abs(v), 3));
       const onda = Math.sin((vx * Math.cos(a) + vz * Math.sin(a)) * 70 + k) * 0.5 + Math.sin((vx * Math.cos(a + 1.3) + vz * Math.sin(a + 1.3)) * 45) * 0.3;
-      p.setY(j, TH * (domo * (0.95 + 0.25 * rnd(k + 9)) + 0.05) + 0.012 * onda * domo); }
+      p.setY(j, TH * (domo * (0.95 + 0.25 * rnd(k + 9)) + 0.05) + 0.022 * onda * Math.sqrt(domo)); }
     geo.computeVertexNormals();
     const cr = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: SABORES[k][1], roughness: 0.62 })); cr.position.set(x, top - TH, z); cr.castShadow = true; cr.receiveShadow = true; g.add(cr);
     const pala = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.006, 0.16), new THREE.MeshStandardMaterial({ color: "#E9ECF0", metalness: 0.7, roughness: 0.25 })); pala.position.set(x + 0.15, top + 0.06, z - 0.02); pala.rotation.x = -0.6; g.add(pala);
@@ -295,11 +290,12 @@ export const ROTULOS = lienzo(4096, 92); // nombres de los sabores en el borde d
 }
 // freezers horizontales con potes y palitos (pared izquierda)
 const FREEZER_LUZ = [];
-{ const tapaM = new THREE.MeshPhysicalMaterial({ color: "#DDEBFA", transparent: true, opacity: 0.25, roughness: 0.05 });
+{ const tapaM = new THREE.MeshPhysicalMaterial({ color: "#DDEBFA", transparent: true, opacity: 0.1, roughness: 0.05 }), aceroF = new THREE.MeshStandardMaterial({ color: "#C3C7CD", metalness: 0.95, roughness: 0.25 });
   for (let k = 0; k < 3; k++) { const g = new THREE.Group(); g.position.set(HX - 3.0, 0, 1.4 + k * 1.05); g.rotation.y = Math.PI / 2; scene.add(g);
     const cuerpo = new THREE.Mesh(new RoundedBoxGeometry(0.98, 0.85, 0.7, 3, 0.03), new THREE.MeshStandardMaterial({ color: AZG, roughness: 0.35 })); cuerpo.position.y = 0.425; cuerpo.castShadow = cuerpo.receiveShadow = true; g.add(cuerpo);
     const fr = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.3), new THREE.MeshBasicMaterial({ map: LOGO_B, transparent: true, toneMapped: false })); fr.scale.set(0.62, 0.62 * 0.9 * LR / 0.3, 1); fr.position.set(0, 0.45, 0.352); g.add(fr);
     const t = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.02, 0.62), tapaM); t.position.y = 0.86; g.add(t);
+    [[0.98, 0.03, 0.04, 0, 0.335], [0.98, 0.03, 0.04, 0, -0.335], [0.04, 0.03, 0.7, 0.47, 0], [0.04, 0.03, 0.7, -0.47, 0]].forEach(([w, h, d, x, z]) => { const r = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), aceroF); r.position.set(x, 0.865, z); g.add(r); });
     const l = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.01, 0.58), new THREE.MeshBasicMaterial({ color: "#DFF0FF", toneMapped: false })); l.position.y = 0.6; g.add(l); FREEZER_LUZ.push(l.material);
     for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const pt = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.05, 0.12), new THREE.MeshStandardMaterial({ color: [AZG, ROJOG, "#F2F2EF", "#F7C948"][(i + j + k) % 4], roughness: 0.5 })); pt.position.set(-0.36 + i * 0.145, 0.66, -0.22 + j * 0.145); g.add(pt); } } }
 export const marcaFreezer = new THREE.Object3D(); marcaFreezer.position.set(HX - 3.0, 1.25, 2.4); scene.add(marcaFreezer);
@@ -617,7 +613,7 @@ export function render(t, oscuro = 0) {
   marcaLucas.position.copy(lucasP.o.position).add(new THREE.Vector3(0, 1.95, 0));
   // --- heladería: baldes que se vacían (enero) y luz fría en invierno ---
   const vacia = escn === "vitrina" ? eo((t - t0 - 0.4) / 3.0) : escn === "timelapse" ? 0.5 * eo((t - t0) / 6) : 0;
-  BALDES.forEach((b, k) => { const nivel = 1 - vacia * (0.3 + 0.4 * rnd(k + 3)); b.scale.set(1, Math.max(0.12, nivel), 1); b.position.y = b.userData.y0; });
+  BALDES.forEach((b, k) => { const nivel = 1 - vacia * (0.2 + 0.3 * rnd(k + 3)); b.scale.set(1, Math.max(0.45, nivel), 1); b.position.y = b.userData.y0; });
   const invH = hel && INVIERNO.has(escn) ? 1 : 0;
   luzHel.forEach((p) => (p.intensity = hel ? mix(4.5, 3.2, invH) : 0)); solHel.intensity = hel ? 0.8 : 0;
   FREEZER_LUZ.forEach((m) => m.color.setScalar(hel ? 1 : 1));
