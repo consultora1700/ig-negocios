@@ -1,0 +1,41 @@
+== MES PICO (diciembre) ==
+venta    $40.000.000
+neto     $33.057.851
+helado   $12.121.212
+canon    $975.000
+sueldos  $7.749.000
+luz      $680.000
+iibb     $1.322.314
+cobros   $1.000.000
+gana     $7.865.325
+kg 2424 · empleados 3.5 · canon = 8.0% de los kilos · margen 19.7% de la venta
+ALQUILER $1.000.000 VARIOS $345.000
+
+== AÑO MES A MES ==
+dic venta   $40.000.000  kg  2424  emp 3.5  canon  8.0%  gana   $7.865.325
+ene venta   $40.000.000  kg  2424  emp 3.5  canon  8.0%  gana   $7.865.325
+feb venta   $36.000.000  kg  2182  emp 3.5  canon  8.9%  gana   $6.003.893
+mar venta   $30.000.000  kg  1818  emp 3.5  canon 10.7%  gana   $3.211.744
+abr venta   $24.000.000  kg  1455  emp 2.5  canon 13.4%  gana   $2.833.595
+may venta   $22.000.000  kg  1333  emp 2  canon 14.6%  gana   $3.103.879
+jun venta   $20.000.000  kg  1212  emp 2  canon 16.1%  gana   $2.173.163
+jul venta   $20.000.000  kg  1212  emp 2  canon 16.1%  gana   $2.173.163
+ago venta   $20.000.000  kg  1212  emp 2  canon 16.1%  gana   $2.173.163
+sep venta   $24.000.000  kg  1455  emp 2.5  canon 13.4%  gana   $2.833.595
+oct venta   $30.000.000  kg  1818  emp 3.5  canon 10.7%  gana   $3.211.744
+nov venta   $34.000.000  kg  2061  emp 3.5  canon  9.5%  gana   $5.073.176
+venta anual $340.000.000 promedio/mes $28.333.333 invierno =  31%
+ganancia anual $48.521.763 promedio/mes $4.043.480 recupero 19.8 meses
+
+== ¿EN QUÉ VENTA DA CERO? (dotación invierno) ==
+equilibrio venta $15.330.129 = 38% del pico
+
+== 2 LOCALES (promedio 2.000 locales / 1.000 dueños) == $8.086.961 por mes promedio
+
+== ESCALERA DE JULIO (2 empleados) ==
+$20.000.000 → $2.173.163
+$18.000.000 → $1.242.446
+$16.000.000 → $311.730
+$15.330.129 → $0
+fijos de julio $7.134.000 · de cada $100 quedan 46.5 · mínimo $15.330.129
+canon fijo en pesos $975.000 · helado =  37% del precio sin IVA

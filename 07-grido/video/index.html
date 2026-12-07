@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <style>
+      /* EL MÉTODO EMPRESARIAL — capa de marca (negro/plata/azul). El azul y rojo Grido viven solo en el mundo (logo, frente, ticket). */
+      :root { --plata-c: #E5E7EB; --plata-m: #BFC4CC; --plata-o: #9299A3; --azul-l: #00CFFF; --rojo: #C9343C;
+        --g-azul: linear-gradient(110deg, #0057D9 0%, #007BFF 35%, #009DFF 70%, #00CFFF 100%); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000000; }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: "Montserrat"; }
+      #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #hud { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+      #hilos { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #marca { position: absolute; left: 44px; top: 96px; display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 12px; background: rgba(0,0,0,.6); }
+      #marca img { width: 50px; height: 50px; }
+      #marca span { font-weight: 800; font-size: 18px; line-height: 1.05; letter-spacing: 0.12em; color: var(--plata-c); }
+      #marca span b { display: block; font-weight: 900; color: #FFFFFF; }
+      #titulo { position: absolute; left: 60px; top: 230px; display: grid; justify-items: start; gap: 8px; opacity: 0; }
+      #titulo div { font-weight: 900; font-size: 66px; line-height: 1; letter-spacing: -0.01em; color: #FFFFFF; padding: 10px 22px 12px; border-radius: 10px; }
+      #titulo .a { background: rgba(0,0,0,.82); } #titulo .b { background: var(--g-azul); }
+      .tag { position: absolute; left: 0; top: 0; min-width: 220px; max-width: 600px; padding: 30px 22px 14px; border-radius: 12px; background: #F6F4EF; color: #0B0C0E; opacity: 0;
+        box-shadow: 0 10px 26px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.06); transform-origin: 50% 0; }
+      .tag::before { content: ""; position: absolute; left: 50%; top: 10px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #CFC9BC; box-shadow: inset 0 1px 2px rgba(0,0,0,.35); }
+      .tag small { display: block; font-weight: 800; font-size: 19px; letter-spacing: .14em; color: #5A6070; text-transform: uppercase; }
+      .tag b { display: block; font-weight: 900; font-size: 50px; line-height: 1.05; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .tag i { display: block; font-style: normal; font-family: Inter; font-weight: 600; font-size: 15px; line-height: 1.3; color: #7A808C; margin-top: 6px; max-width: 440px; }
+      .tag.azul { background: var(--g-azul); color: #fff; } .tag.azul small, .tag.azul i { color: #E5F6FF; } .tag.azul::before { background: rgba(255,255,255,.6); }
+      .tag.rojo { background: #C9343C; color: #fff; } .tag.rojo small, .tag.rojo i { color: #FFE3E3; } .tag.rojo::before { background: rgba(255,255,255,.55); }
+      .tag.negro { background: #0B0C0E; color: #fff; } .tag.negro small { color: #BFC4CC; } .tag.negro i { color: #9299A3; } .tag.negro::before { background: #3A3E46; }
+      #grande { position: absolute; left: 50%; top: 250px; transform: translateX(-50%); max-width: 980px; text-align: center; background: #F6F4EF; border-radius: 16px; padding: 18px 30px 22px; opacity: 0; box-shadow: 0 14px 34px rgba(0,0,0,.4); }
+      #grande small { display: block; font-weight: 800; font-size: 26px; letter-spacing: 0.14em; color: #5A6070; }
+      #grande b { display: block; font-weight: 900; font-size: 76px; line-height: 1.04; color: #0B0C0E; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      #grande.az { background: var(--g-azul); } #grande.az small { color: #E5F6FF; } #grande.az b { color: #fff; }
+      #grande.rj { background: #C9343C; } #grande.rj small { color: #FFE3E3; } #grande.rj b { color: #fff; }
+      #grande.ng { background: #0B0C0E; } #grande.ng small { color: #BFC4CC; } #grande.ng b { color: #fff; }
+      #capitulo { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 26px; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,.55), rgba(0,0,0,.85)); opacity: 0; z-index: 8; }
+      #capitulo .n { width: 168px; height: 168px; border-radius: 50%; background: var(--g-azul); display: grid; place-items: center; font-weight: 900; font-size: 96px; color: #fff; box-shadow: 0 0 60px rgba(0,157,255,.45); }
+      #capitulo .de { font-weight: 800; font-size: 26px; letter-spacing: .3em; color: var(--plata-m); }
+      #capitulo .t { font-weight: 900; font-size: 84px; line-height: 1.02; color: #fff; text-align: center; max-width: 900px; }
+      #marcador { position: absolute; left: 40px; right: 40px; top: 186px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 12px; opacity: 0; z-index: 6; }
+      #marcador .c { border-radius: 14px; padding: 12px 16px 14px; background: rgba(11,12,14,.86); box-shadow: 0 8px 22px rgba(0,0,0,.35); border-top: 5px solid #BFC4CC; }
+      #marcador .c.q { border-top-color: #00CFFF; }
+      #marcador .c small { display: block; font-weight: 800; font-size: 18px; letter-spacing: .12em; color: var(--plata-m); }
+      #marcador .c b { display: block; font-weight: 900; font-size: 44px; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      #marcador .c.q b.cero { color: #FF6B6B; }
+      #escalera { position: absolute; left: 70px; right: 70px; top: 380px; display: grid; gap: 12px; opacity: 0; }
+      #escalera .f { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; padding: 14px 24px; border-radius: 14px; background: rgba(11,12,14,.78); color: #fff; opacity: 0; }
+      #escalera .f span { font-weight: 800; font-size: 34px; font-variant-numeric: tabular-nums; color: var(--plata-c); }
+      #escalera .f i { font-style: normal; font-weight: 900; font-size: 30px; color: var(--plata-o); }
+      #escalera .f b { justify-self: end; font-weight: 900; font-size: 44px; font-variant-numeric: tabular-nums; }
+      #escalera .f.on { background: var(--g-azul); } #escalera .f.on span { color: #fff; } #escalera .f.on i { color: #E5F6FF; }
+      #escalera .f.cero { background: #C9343C; } #escalera .f.cero span, #escalera .f.cero i { color: #FFE3E3; }
+      #escalera .tit { font-weight: 800; font-size: 22px; letter-spacing: .2em; color: var(--plata-m); display: grid; grid-template-columns: 1fr auto 1fr; padding: 0 24px; }
+      #escalera .tit em { font-style: normal; justify-self: end; }
+      #anio { position: absolute; left: 50px; right: 50px; top: 420px; padding: 26px 26px 20px; border-radius: 18px; background: rgba(11,12,14,.86); opacity: 0; }
+      #anio .tt { font-weight: 800; font-size: 22px; letter-spacing: .18em; color: var(--plata-m); }
+      #anio .gr { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; align-items: end; height: 330px; margin-top: 18px; }
+      #anio .gr div { border-radius: 8px 8px 3px 3px; background: var(--g-azul); transform-origin: 50% 100%; position: relative; }
+      #anio .gr div.inv { background: #9299A3; }
+      #anio .gr div span { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); font-weight: 800; font-size: 17px; color: #fff; white-space: nowrap; }
+      #anio .ms { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; margin-top: 8px; text-align: center; font-weight: 800; font-size: 18px; color: var(--plata-o); }
+      #anio .tot { margin-top: 18px; display: flex; justify-content: space-between; align-items: baseline; font-weight: 900; color: #fff; opacity: 0; }
+      #anio .tot b { font-size: 48px; } #anio .tot span { font-size: 26px; color: var(--azul-l); }
+      #regla { position: absolute; left: 70px; right: 70px; top: 420px; display: grid; gap: 22px; opacity: 0; }
+      #regla .et { justify-self: start; font-weight: 900; font-size: 30px; letter-spacing: 0.22em; color: #FFFFFF; background: var(--g-azul); padding: 10px 20px; border-radius: 10px; }
+      #regla .l1 { font-weight: 900; font-size: 70px; line-height: 1.05; color: #FFFFFF; } #regla .l1 em { font-style: normal; background: var(--g-azul); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      #regla .f { font-weight: 900; font-size: 44px; line-height: 1.15; color: #FFFFFF; opacity: 0; } #regla .f.ch { font-size: 32px; color: #BFC4CC; } #regla .f b { color: var(--azul-l); }
+      #regla .res { justify-self: start; font-weight: 900; font-size: 46px; color: #000; background: #FFFFFF; padding: 12px 26px; border-radius: 14px; opacity: 0; }
+      #sub { position: absolute; left: 80px; right: 80px; top: 1300px; text-align: center; font-weight: 800; font-size: 46px; line-height: 1.25; color: #FFFFFF; -webkit-text-stroke: 9px rgba(0,0,0,.85); paint-order: stroke fill; }
+      #sub em { font-style: normal; -webkit-text-stroke: 0; color: #fff; background: #007BFF; padding: 0 10px 2px; border-radius: 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+      #fuente { position: absolute; left: 70px; right: 70px; top: 1450px; text-align: center; font-family: Inter; font-weight: 600; font-size: 20px; line-height: 1.3; color: var(--plata-c); opacity: 0; -webkit-text-stroke: 5px rgba(0,0,0,.8); paint-order: stroke fill; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="129.6" data-width="1080" data-height="1920">
+      <canvas id="gl" width="1080" height="1920"></canvas>
+      <div id="hud" data-layout-ignore>
+        <svg id="hilos" viewBox="0 0 1080 1920"></svg>
+        <div id="marca"><img src="assets/marca/isotipo.png" alt=""><span>EL MÉTODO<b>EMPRESARIAL</b></span></div>
+        <div id="titulo"><div class="a">¿Cuánto gana el que</div><div class="b">tiene un Grido?</div></div>
+        <div id="marcador"><div class="c"><small>VENTA DEL MES</small><b id="mk-v">$40.000.000</b></div><div class="c q"><small>TE QUEDA</small><b id="mk-q">—</b></div></div>
+        <div id="capitulo"><div class="n" id="cap-n">1</div><div class="de">CAPÍTULO <span id="cap-d">1</span> DE 3</div><div class="t" id="cap-t"></div></div>
+        <div id="grande"><small id="grande-s"></small><b id="grande-b"></b></div>
+        <div id="escalera">
+          <div class="tit"><span>VENDE EN JULIO</span><span></span><em>TE QUEDA</em></div>
+          <div class="f" id="e0"><span>$20.000.000</span><i>→</i><b>$2.173.163</b></div>
+          <div class="f" id="e1"><span>$18.000.000</span><i>→</i><b>$1.242.446</b></div>
+          <div class="f" id="e2"><span>$16.000.000</span><i>→</i><b>$311.730</b></div>
+          <div class="f" id="e3"><span>$15.330.129</span><i>→</i><b>$0</b></div>
+        </div>
+        <div id="anio">
+          <div class="tt">LO QUE TE QUEDA, MES POR MES</div>
+          <div class="gr" id="anio-gr"></div>
+          <div class="ms"><span>D</span><span>E</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span></div>
+          <div class="tot" id="anio-tot"><b>$48.521.763 al año</b><span>≈ $4.043.480 / mes</span></div>
+        </div>
+        <div id="regla">
+          <div class="et">TU VENTA MÍNIMA</div><div class="l1">Hacé la cuenta de <em>julio</em></div>
+          <div class="f" id="f1">Tus gastos fijos de julio</div>
+          <div class="f" id="f2"><b>÷</b> lo que te queda de cada $100</div>
+          <div class="f ch" id="f3">$7.134.000 ÷ 46,5 % = $15.330.129</div>
+          <div class="res" id="f4">LO MÍNIMO EN TU PEOR MES</div>
+        </div>
+        <div id="sub"></div>
+        <div id="fuente"></div>
+      </div>
+      <div id="o-marca" data-composition-id="o-marca" data-composition-src="compositions/o-marca.html" data-start="124.18" data-duration="5.42" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:30"></div>
+      <audio id="voz" class="clip" src="assets/audio/voz.wav" data-start="0" data-duration="129.6" data-track-index="5" data-volume="1"></audio>
+      <audio id="musica" class="clip" src="assets/audio/musica.wav" data-start="0" data-duration="129.6" data-track-index="6" data-volume="1"></audio>
+      <audio id="efectos" class="clip" src="assets/audio/efectos.wav" data-start="0" data-duration="129.6" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+    <script type="module">
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      let listo; window.__hf.buildReady["mundo"] = new Promise((r) => (listo = r));
+      await Promise.all(["900 70px Montserrat", "800 34px Montserrat", "700 22px Montserrat", "800 20px Inter", "700 20px Inter", "900 20px Inter", "600 15px Inter"].map((f) => document.fonts.load(f)));
+      const Mu = await import("./assets/mundo.js");
+      const SUB = await fetch("assets/subtitulos.json").then((r) => r.json());
+      const { T } = Mu; const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)); const $ = (id) => document.getElementById(id);
+      const eo = (u) => 1 - Math.pow(1 - clamp(u), 3); const back = (u) => { u = clamp(u); const c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+      const hud = $("hud"), hilos = $("hilos");
+      const P$ = (v) => "$" + Math.round(v).toLocaleString("es-AR");
+      // etiquetas colgantes: [ancla 3D, desde, hasta, clase, rótulo, valor, letra chica, dx, alto del hilo]
+      const ET = [
+        [Mu.marcaLlave, T.necesitas + 0.3, T.porcentaje - 0.1, "azul", "Para abrir uno", "≈ $80.000.000", "Con la 1.ª mercadería · Grido: «desde USD 60.000» (folleto 2025)", 0, 260],
+        [Mu.marcaBalanza, T.enHelado + 0.6, T.compras - 0.1, "azul", "El canon", "45 kg por semana", "Vendas o no vendas · 195 kg por mes", 0, 120],
+        [Mu.marcaCamion, T.compras + 0.4, T.precio - 0.1, "negro", "Proveedor único", "Todo el helado, a Grido", "Solo productos de la marca (contrato, fallo CNAT 2025)", 0, 100],
+        [Mu.marcaPrecios, T.precio + 0.5, T.cap2 - 0.1, "rojo", "El precio", "Lo fija Grido", "Precio de lista obligatorio (contrato)", 0, 80],
+        [Mu.marcaVitrina, T.kilos + 0.3, T.iva - 0.1, "negro", "En el mes", "≈ 2.424 kg", "$40.000.000 ÷ $16.500 el kilo promedio (2x1, palitos, promos)", 0, 140],
+        [Mu.marcaTicket, T.helado + 0.4, T.canon - 0.1, "rojo", "Helado comprado a Grido", "−$12.121.212", "Costo del kilo: NO público · supuesto $5.000 sin IVA", 0, 200],
+        [Mu.marcaBalanza, T.canon + 0.4, T.empleados - 0.1, "rojo", "Canon del mes", "−$975.000", "195 kg × $5.000 (supuesto)", 0, 120],
+        [Mu.marcaRecibos, T.empleados + 0.8, T.alquiler - 0.1, "rojo", "3,5 empleados", "−$7.749.000", "Convenio Pasteleros dic-2026 · ≈ $2.214.000 c/u con cargas y aguinaldo", 0, 160],
+        [Mu.marcaFreezer, T.alquiler + 0.3, T.quedan - 0.1, "rojo", "Alquiler + luz + varios", "−$2.025.000", "$1.000.000 + $680.000 + $345.000 (supuestos)", 0, 140],
+        [Mu.marcaVisor, T.julio + 0.8, T.dosEmp - 0.1, "negro", "Julio", "La mitad", "Invierno: el sector cae 20 % a 67 % (BAE, Cronista 2026)", 0, 120],
+        [Mu.marcaRecibos, T.dosEmp + 0.5, T.peroAlq - 0.1, "negro", "En invierno", "2 empleados", "−$4.364.000", 0, 160],
+        [Mu.marcaFreezer, T.freezers + 0.2, T.kilosTamb - 0.1, "rojo", "Igual que en enero", "Alquiler y luz", "Los freezers no se apagan", 0, 140],
+        [Mu.marcaBalanza, T.kilosTamb + 0.6, T.dosM - 0.1, "rojo", "Igual que en enero", "45 kg por semana", "El canon no baja en invierno", 0, 120],
+        [Mu.marcaRecibos, T.empleado + 0.2, T.todoDia - 0.1, "rojo", "Tu empleado cuesta", "$2.182.000", "Julio · con cargas y aguinaldo", 0, 120],
+        [Mu.marcaB54, T.cien + 1.0, T.entonces - 0.1, "negro", "Se van", "$54 de $100", "IVA $17,4 + helado $30,3 + IIBB y posnet $5,8", -60, 160],
+        [Mu.marcaB46, T.cuarentaSeis + 0.2, T.entonces - 0.1, "azul", "Para vos", "$46", "Para sueldos, alquiler, luz y canon", 60, 300],
+        [Mu.marcaMapa, T.mil + 0.4, T.dosLoc - 0.1, "azul", "2.000 locales", "1.000 dueños", "≈ 2.000 locales / 1.000 franquiciados (La Nación, mayo 2026)", 0, 380],
+        [Mu.marcaFrente, T.abririas + 0.3, T.seguime - 0.3, "azul", "¿Abrirías un Grido?", "Comentalo", "", 0, 120],
+      ];
+      const tels = ET.map((e) => { const d = document.createElement("div"); d.className = "tag " + e[3]; d.innerHTML = `<small>${e[4]}</small><b>${e[5]}</b>${e[6] ? `<i>${e[6]}</i>` : ""}`; hud.appendChild(d); return d; });
+      const lins = ET.map(() => { const l = document.createElementNS("http://www.w3.org/2000/svg", "path"); l.setAttribute("stroke", "rgba(255,255,255,.9)"); l.setAttribute("stroke-width", "2.5"); l.setAttribute("fill", "none"); hilos.appendChild(l);
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("r", "0"); c.setAttribute("fill", "#fff"); c.setAttribute("stroke", "rgba(0,0,0,.4)"); c.setAttribute("stroke-width", "2"); hilos.appendChild(c); return [l, c]; });
+      // carteles grandes: [desde, hasta, rótulo, valor, estilo]
+      const GR = [
+        [0.4, T.pregunta - 0.1, "GRIDO · ARGENTINA 2026", "+2.000 heladerías", "ng"],
+        [T.unMes, T.cap3 - 0.2, "Enero · local de barrio", "En un solo mes", "az"],
+        [T.empleado, T.todoDia - 0.1, "Julio: te quedan $2.173.163", "= 1 sueldo de tu empleado", "rj"],
+        [T.v15 + 0.3, T.porque - 0.1, "Julio con $15.330.129 de venta", "Trabajaste gratis", "rj"],
+        [T.recuperas + 0.2, T.fijate - 0.1, "$80.000.000 ÷ $4.043.480 por mes", "≈ 20 meses", "az"],
+        [T.dosLoc, T.antes - 0.1, "2 locales como este", "$8.086.961 / mes", "az"],
+      ];
+      const FU = [
+        [0.4, T.pregunta, "Grido / Helacor: ≈ 2.100 locales en 2026 · sin regalías (folleto oficial 2025)"],
+        [T.necesitas, T.porcentaje, "Los Andes, 03/06/2026 · folleto de franquicias Grido 2025"],
+        [T.porcentaje, T.compras, "Fee de ingreso 500 kg + canon «desde 45 kg semanales» · folleto Grido 2025"],
+        [T.tomemos, T.kilos, "Local de ejemplo · promedio del año ≈ $28 M/mes (Los Andes: «facturar $25 M»)"],
+        [T.iva, T.empleados, "Grido no publica a cuánto vende el kilo · supuesto $5.000 (Helacor 2025: $4.290/kg)"],
+        [T.empleados, T.alquiler, "CCT 273/96 (Pasteleros), escala dic-2026 · cargas 27 %"],
+        [T.alquiler, T.quedan, "Alquiler, luz, IIBB 4 % (PBA) y posnet 2,5 %: supuestos marcados"],
+        [T.julio, T.dosEmp, "Mismo local, mismos precios: solo cambia cuánto vende"],
+        [T.siVende, T.porque, "Con 2 empleados · gastos fijos de julio $7.134.000"],
+        [T.cuarentaSeis, T.entonces, "De cada $100 con IVA: $82,6 sin IVA − $30,3 helado − $3,3 IIBB − $2,5 posnet ≈ $46,5"],
+        [T.sumando, T.fijate, "Suma de los 12 meses (cuentas.py) · Grido estima recupero en 18–24 meses"],
+        [T.abririas, T.seguime, "Cuenta de ejemplo con supuestos marcados · no es recomendación de inversión"],
+      ];
+      const CAPS = [[T.cap1, T.necesitas, "1", "LO QUE PONÉS"], [T.cap2, T.tomemos, "2", "UN MES DE ENERO"], [T.cap3, T.noIgual, "3", "LLEGA JULIO"]];
+      // lo que te queda, paso a paso (enero) y julio
+      const PASOS = [[T.tomemos + 0.3, 40000000], [T.iva + 0.3, 33057851], [T.helado + 0.3, 20936639], [T.canon + 0.3, 19961639], [T.empleados + 0.8, 12212639], [T.alquiler + 0.3, 11212639],
+        [T.luzF + 0.2, 10532639], [T.contador + 0.2, 10187639], [T.iibb + 0.2, 8865325], [T.posnet + 0.2, 7865325]];
+      const JUL = [[T.dosM, 2173163], [T.v18, 1242446], [T.v16, 311730], [T.v15, 0]];
+      const ESC = [T.siVende, T.v18, T.v16, T.v15];
+      const MESES = [7865325, 7865325, 6003893, 3211744, 2833595, 3103879, 2173163, 2173163, 2173163, 2833595, 3211744, 5073176];
+      const gr = $("anio-gr"); MESES.forEach((v, k) => { const d = document.createElement("div"); d.style.height = (v / 7865325 * 100) + "%"; if (k >= 5 && k <= 9) d.className = "inv"; d.innerHTML = `<span>${(v / 1e6).toFixed(1).replace(".", ",")}</span>`; gr.appendChild(d); });
+      function quedaAt(t) {
+        const tramo = (L, base) => { let v = null, desde = 0, prev = base; for (const [a, x] of L) if (t >= a) { prev = v ?? base; v = x; desde = a; } if (v === null) return null; return prev + (v - prev) * eo((t - desde) / 0.6); };
+        if (t < T.julio) return tramo(PASOS, 0);
+        return tramo(JUL, 7865325);
+      }
+      function hudAt(t) {
+        const enRegla = t >= T.gastos - 0.2 && t < T.abririas - 0.1;
+        Mu.render(t, enRegla ? 0.8 * clamp((t - T.gastos + 0.2) / 0.4) * clamp((T.abririas - 0.1 - t) / 0.3) : 0);
+        const cp = CAPS.find((c) => t >= c[0] - 0.05 && t < c[1]); const C = $("capitulo");
+        if (cp) { const ui = clamp((t - cp[0]) / 0.35), uo = clamp((cp[1] - t) / 0.35); C.style.opacity = Math.min(ui, uo); $("cap-n").textContent = cp[2]; $("cap-d").textContent = cp[2]; $("cap-t").textContent = cp[3];
+          $("cap-n").style.transform = `scale(${0.6 + 0.4 * back(ui)})`; $("cap-t").style.transform = `translateY(${(1 - eo(clamp((t - cp[0] - 0.15) / 0.4))) * 40}px)`; } else C.style.opacity = 0;
+        // marcador: venta del mes y lo que te queda (enero) → julio y su escalera
+        const q = quedaAt(t); const enMk = (t >= T.tomemos && t < T.cap3) || (t >= T.julio && t < T.porque); const mk = enMk && !cp; const Mk = $("marcador");
+        Mk.style.opacity = mk ? Math.min(clamp((t - (t < T.cap3 ? T.tomemos : T.julio)) / 0.4), clamp(((t < T.cap3 ? T.cap3 : T.porque) - t) / 0.3)) : 0;
+        $("mk-v").textContent = P$(Mu.ventaAt(t)); $("mk-q").textContent = q === null ? "—" : P$(q); $("mk-q").className = q !== null && q < 1 && t >= T.v15 ? "cero" : "";
+        // escalera de julio
+        const enEsc = t >= T.siVende - 0.1 && t < T.porque; $("escalera").style.opacity = enEsc ? clamp((t - T.siVende + 0.1) / 0.3) * clamp((T.porque - t) / 0.25) : 0;
+        ["e0", "e1", "e2", "e3"].forEach((id, k) => { const e = $(id); const a = ESC[k] + (k ? 0.1 : 0.2); const uu = clamp((t - a) / 0.3); e.style.opacity = uu; e.style.transform = `translateX(${(1 - eo(uu)) * -30}px)`;
+          const act = t >= a && (k === 3 || t < ESC[k + 1] + 0.1); e.className = "f" + (act ? (k === 3 ? " cero" : " on") : ""); });
+        // gráfico del año
+        const enA = t >= T.porAnio && t < T.fijate; $("anio").style.opacity = enA ? clamp((t - T.porAnio) / 0.3) * clamp((T.fijate - t) / 0.25) : 0;
+        if (enA) { [...gr.children].forEach((d, k) => { const uu = eo((t - T.porAnio - 0.3 - k * 0.12) / 0.4); d.style.transform = `scaleY(${uu})`; }); $("anio-tot").style.opacity = clamp((t - T.sumando - 0.6) / 0.3); }
+        const techoHUD = mk ? 360 : 190;
+        const g = GR.find((r) => t >= r[0] && t < r[1]); const G = $("grande"); G.style.top = (mk ? 360 : 250) + "px";
+        if (g) { const u = clamp((t - g[0]) / 0.3), o = clamp((g[1] - t) / 0.2); G.style.opacity = Math.min(u, o); G.className = g[4]; G.style.transform = `translateX(-50%) translateY(${(1 - back(u)) * -30}px)`;
+          $("grande-s").textContent = g[2]; $("grande-b").textContent = g[3]; }
+        else G.style.opacity = 0;
+        const ocupados = []; if (g) { const r = G.getBoundingClientRect(); ocupados.push([r.left, r.top, r.width, r.height]); }
+        if (enEsc) { const r = $("escalera").getBoundingClientRect(); ocupados.push([r.left, r.top, r.width, r.height]); }
+        if (enA) { const r = $("anio").getBoundingClientRect(); ocupados.push([r.left, r.top, r.width, r.height]); }
+        ET.forEach((e, i) => {
+          const d = tels[i], [l, c] = lins[i]; const on = t >= e[1] && t < e[2] && !cp;
+          const apagar = () => { d.style.opacity = 0; l.setAttribute("d", ""); c.setAttribute("r", 0); };
+          if (!on) return apagar();
+          const p = Mu.aPantalla(e[0]); if (!p.vis) return apagar();
+          const u = clamp((t - e[1]) / 0.35), o = clamp((e[2] - t) / 0.2); const w = d.offsetWidth, h = d.offsetHeight;
+          let x = Math.min(1040 - w, Math.max(40, p.x - w / 2 + e[7])), y = Math.min(1200 - h, Math.max(techoHUD, p.y - e[8] - h));
+          for (let pasada = 0; pasada < 3; pasada++) for (const r of ocupados) if (x < r[0] + r[2] && r[0] < x + w && y < r[1] + r[3] && r[1] < y + h) { const abajo = r[1] + r[3] + 16; y = abajo + h <= 1220 ? abajo : Math.max(techoHUD, r[1] - h - 16); }
+          ocupados.push([x, y, w, h]);
+          const sw = Math.sin((t - e[1]) * 2.2 + i) * 1.6 * eo(u);
+          d.style.opacity = Math.min(u, o); d.style.transform = `translate(${x}px, ${y - (1 - back(u)) * 40}px) rotate(${sw}deg) scale(${0.9 + 0.1 * eo(u)})`;
+          const m = Math.min(u, o); const ty = p.y > y + h / 2 ? y + h - 4 : y + 4; l.setAttribute("d", `M ${x + w / 2} ${ty} L ${p.x} ${p.y}`); l.setAttribute("opacity", m); c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); c.setAttribute("r", 6 * m);
+        });
+        // fórmula de la venta mínima
+        const ugR = clamp((t - T.gastos) / 0.4);
+        $("regla").style.opacity = enRegla ? Math.min(ugR, clamp((T.abririas - 0.1 - t) / 0.3)) : 0; $("regla").style.transform = `translateY(${(1 - eo(ugR)) * 30}px)`;
+        if (enRegla) [["f1", T.gastos + 0.2], ["f2", T.gastos + 1.4], ["f3", T.gastos + 2.6], ["f4", T.minimo]].forEach(([id, a]) => { const e = $(id), uu = clamp((t - a) / 0.3); e.style.opacity = uu; e.style.transform = `translateX(${(1 - eo(uu)) * -24}px)`; });
+        let s = ""; for (const [a, txt] of SUB) if (t >= a) s = txt; $("sub").innerHTML = t >= T.pregunta - 0.1 && t < T.seguime - 0.3 && !enRegla && !cp && !enEsc && !enA ? s : "";
+        const fu = FU.find((r) => t >= r[0] + 0.3 && t < r[1]); $("fuente").style.opacity = fu && !enRegla && !cp ? 1 : 0; if (fu) $("fuente").textContent = fu[2];
+        const ut = clamp((t - T.pregunta) / 0.4) * clamp((T.cap1 - 0.2 - t) / 0.3); $("titulo").style.opacity = ut; $("titulo").style.transform = `translateY(${(1 - eo(clamp((t - T.pregunta) / 0.5))) * 20}px)`;
+      }
+      window.addEventListener("hf-seek", (e) => hudAt(e.detail.time)); hudAt(0); listo();
+    </script>
+  </body>
+</html>

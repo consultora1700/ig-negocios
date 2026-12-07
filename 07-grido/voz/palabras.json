@@ -1,0 +1,2087 @@
+[
+{
+"text": "Grido",
+"start": 0.0,
+"end": 0.32
+},
+{
+"text": "tiene",
+"start": 0.32,
+"end": 0.54
+},
+{
+"text": "más",
+"start": 0.54,
+"end": 0.8
+},
+{
+"text": "de",
+"start": 0.8,
+"end": 1.0
+},
+{
+"text": "2",
+"start": 1.0,
+"end": 1.16
+},
+{
+"text": ".000",
+"start": 1.16,
+"end": 1.28
+},
+{
+"text": "heladerías",
+"start": 1.28,
+"end": 1.8
+},
+{
+"text": "y",
+"start": 1.8,
+"end": 2.0
+},
+{
+"text": "no",
+"start": 2.0,
+"end": 2.14
+},
+{
+"text": "te",
+"start": 2.14,
+"end": 2.3
+},
+{
+"text": "cobra",
+"start": 2.3,
+"end": 2.46
+},
+{
+"text": "regalías,",
+"start": 2.46,
+"end": 3.0
+},
+{
+"text": "pero",
+"start": 3.32,
+"end": 3.38
+},
+{
+"text": "la",
+"start": 3.38,
+"end": 3.6
+},
+{
+"text": "pregunta",
+"start": 3.6,
+"end": 3.76
+},
+{
+"text": "es",
+"start": 3.76,
+"end": 3.92
+},
+{
+"text": "otra.",
+"start": 3.92,
+"end": 4.14
+},
+{
+"text": "¿Cuánto",
+"start": 4.44,
+"end": 4.82
+},
+{
+"text": "gana",
+"start": 4.82,
+"end": 5.02
+},
+{
+"text": "el",
+"start": 5.02,
+"end": 5.16
+},
+{
+"text": "que",
+"start": 5.16,
+"end": 5.26
+},
+{
+"text": "tiene",
+"start": 5.26,
+"end": 5.4
+},
+{
+"text": "una?",
+"start": 5.4,
+"end": 5.66
+},
+{
+"text": "1.",
+"start": 6.0,
+"end": 6.3
+},
+{
+"text": "Lo",
+"start": 6.54,
+"end": 6.76
+},
+{
+"text": "que",
+"start": 6.76,
+"end": 6.92
+},
+{
+"text": "pones.",
+"start": 6.92,
+"end": 7.18
+},
+{
+"text": "Para",
+"start": 7.48,
+"end": 7.62
+},
+{
+"text": "abrir",
+"start": 7.62,
+"end": 7.8
+},
+{
+"text": "un",
+"start": 7.8,
+"end": 8.0
+},
+{
+"text": "Grido",
+"start": 8.0,
+"end": 8.2
+},
+{
+"text": "necesitas",
+"start": 8.2,
+"end": 8.7
+},
+{
+"text": "unos",
+"start": 8.7,
+"end": 8.92
+},
+{
+"text": "80",
+"start": 8.92,
+"end": 9.3
+},
+{
+"text": "millones",
+"start": 9.3,
+"end": 9.58
+},
+{
+"text": "de",
+"start": 9.58,
+"end": 9.8
+},
+{
+"text": "pesos.",
+"start": 9.8,
+"end": 10.08
+},
+{
+"text": "Con",
+"start": 10.2,
+"end": 10.38
+},
+{
+"text": "la",
+"start": 10.38,
+"end": 10.5
+},
+{
+"text": "primera",
+"start": 10.5,
+"end": 10.7
+},
+{
+"text": "mercadería,",
+"start": 10.7,
+"end": 11.22
+},
+{
+"text": "Grido",
+"start": 11.68,
+"end": 11.9
+},
+{
+"text": "no",
+"start": 11.9,
+"end": 12.04
+},
+{
+"text": "te",
+"start": 12.04,
+"end": 12.26
+},
+{
+"text": "cobra",
+"start": 12.26,
+"end": 12.38
+},
+{
+"text": "un",
+"start": 12.38,
+"end": 12.58
+},
+{
+"text": "porcentaje.",
+"start": 12.58,
+"end": 13.1
+},
+{
+"text": "Te",
+"start": 13.26,
+"end": 13.42
+},
+{
+"text": "cobra",
+"start": 13.42,
+"end": 13.66
+},
+{
+"text": "en",
+"start": 13.66,
+"end": 13.92
+},
+{
+"text": "helado,",
+"start": 13.92,
+"end": 14.34
+},
+{
+"text": "45",
+"start": 14.62,
+"end": 15.14
+},
+{
+"text": "kilos",
+"start": 15.14,
+"end": 15.46
+},
+{
+"text": "por",
+"start": 15.46,
+"end": 15.66
+},
+{
+"text": "semana.",
+"start": 15.66,
+"end": 16.04
+},
+{
+"text": "¿Vendas",
+"start": 16.34,
+"end": 16.68
+},
+{
+"text": "o",
+"start": 16.68,
+"end": 16.78
+},
+{
+"text": "no",
+"start": 16.78,
+"end": 16.94
+},
+{
+"text": "vendas?",
+"start": 16.94,
+"end": 17.3
+},
+{
+"text": "Y",
+"start": 17.66,
+"end": 17.96
+},
+{
+"text": "todo",
+"start": 17.96,
+"end": 18.08
+},
+{
+"text": "el",
+"start": 18.08,
+"end": 18.18
+},
+{
+"text": "helado",
+"start": 18.18,
+"end": 18.42
+},
+{
+"text": "se",
+"start": 18.42,
+"end": 18.54
+},
+{
+"text": "lo",
+"start": 18.54,
+"end": 18.72
+},
+{
+"text": "compras",
+"start": 18.72,
+"end": 18.9
+},
+{
+"text": "a",
+"start": 18.9,
+"end": 19.06
+},
+{
+"text": "Grido,",
+"start": 19.06,
+"end": 19.32
+},
+{
+"text": "al",
+"start": 19.66,
+"end": 19.78
+},
+{
+"text": "precio",
+"start": 19.78,
+"end": 19.96
+},
+{
+"text": "que",
+"start": 19.96,
+"end": 20.08
+},
+{
+"text": "te",
+"start": 20.08,
+"end": 20.24
+},
+{
+"text": "pone",
+"start": 20.24,
+"end": 20.36
+},
+{
+"text": "Grido.",
+"start": 20.36,
+"end": 20.76
+},
+{
+"text": "Y",
+"start": 21.08,
+"end": 21.2
+},
+{
+"text": "lo",
+"start": 21.2,
+"end": 21.36
+},
+{
+"text": "vendés",
+"start": 21.36,
+"end": 21.64
+},
+{
+"text": "al",
+"start": 21.64,
+"end": 21.8
+},
+{
+"text": "precio",
+"start": 21.8,
+"end": 21.98
+},
+{
+"text": "que",
+"start": 21.98,
+"end": 22.16
+},
+{
+"text": "te",
+"start": 22.16,
+"end": 22.3
+},
+{
+"text": "dice",
+"start": 22.3,
+"end": 22.46
+},
+{
+"text": "Grido.",
+"start": 22.46,
+"end": 22.82
+},
+{
+"text": "2.",
+"start": 23.1,
+"end": 23.48
+},
+{
+"text": "Un",
+"start": 23.84,
+"end": 23.98
+},
+{
+"text": "mes",
+"start": 23.98,
+"end": 24.1
+},
+{
+"text": "de",
+"start": 24.1,
+"end": 24.22
+},
+{
+"text": "enero.",
+"start": 24.22,
+"end": 24.66
+},
+{
+"text": "Tomemos",
+"start": 24.86,
+"end": 25.12
+},
+{
+"text": "un",
+"start": 25.12,
+"end": 25.26
+},
+{
+"text": "Grido",
+"start": 25.26,
+"end": 25.46
+},
+{
+"text": "de",
+"start": 25.46,
+"end": 25.68
+},
+{
+"text": "barrio",
+"start": 25.68,
+"end": 25.94
+},
+{
+"text": "en",
+"start": 25.94,
+"end": 26.14
+},
+{
+"text": "pleno",
+"start": 26.14,
+"end": 26.32
+},
+{
+"text": "verano.",
+"start": 26.32,
+"end": 26.72
+},
+{
+"text": "Vende",
+"start": 26.94,
+"end": 27.12
+},
+{
+"text": "40",
+"start": 27.12,
+"end": 27.5
+},
+{
+"text": "millones",
+"start": 27.5,
+"end": 27.8
+},
+{
+"text": "en",
+"start": 27.8,
+"end": 27.98
+},
+{
+"text": "el",
+"start": 27.98,
+"end": 28.12
+},
+{
+"text": "mes.",
+"start": 28.12,
+"end": 28.28
+},
+{
+"text": "Casi",
+"start": 28.28,
+"end": 28.86
+},
+{
+"text": "2",
+"start": 28.86,
+"end": 29.12
+},
+{
+"text": ".500",
+"start": 29.12,
+"end": 29.44
+},
+{
+"text": "kilos.",
+"start": 29.44,
+"end": 30.06
+},
+{
+"text": "Primero",
+"start": 30.4,
+"end": 30.56
+},
+{
+"text": "el",
+"start": 30.56,
+"end": 30.68
+},
+{
+"text": "IVA,",
+"start": 30.68,
+"end": 31.0
+},
+{
+"text": "7",
+"start": 31.16,
+"end": 31.36
+},
+{
+"text": "millones",
+"start": 31.36,
+"end": 31.62
+},
+{
+"text": "que",
+"start": 31.62,
+"end": 31.8
+},
+{
+"text": "no",
+"start": 31.8,
+"end": 31.94
+},
+{
+"text": "son",
+"start": 31.94,
+"end": 32.12
+},
+{
+"text": "tuyos.",
+"start": 32.12,
+"end": 32.6
+},
+{
+"text": "El",
+"start": 32.76,
+"end": 32.92
+},
+{
+"text": "helado",
+"start": 32.92,
+"end": 33.14
+},
+{
+"text": "que",
+"start": 33.14,
+"end": 33.24
+},
+{
+"text": "le",
+"start": 33.24,
+"end": 33.38
+},
+{
+"text": "compraste",
+"start": 33.38,
+"end": 33.66
+},
+{
+"text": "a",
+"start": 33.66,
+"end": 33.76
+},
+{
+"text": "Grido,",
+"start": 33.76,
+"end": 34.02
+},
+{
+"text": "12",
+"start": 34.34,
+"end": 34.52
+},
+{
+"text": "millones.",
+"start": 34.52,
+"end": 34.94
+},
+{
+"text": "Y",
+"start": 35.26,
+"end": 35.48
+},
+{
+"text": "el",
+"start": 35.48,
+"end": 35.66
+},
+{
+"text": "canon,",
+"start": 35.66,
+"end": 35.88
+},
+{
+"text": "casi",
+"start": 36.18,
+"end": 36.36
+},
+{
+"text": "un",
+"start": 36.36,
+"end": 36.62
+},
+{
+"text": "millón",
+"start": 36.62,
+"end": 36.82
+},
+{
+"text": "más.",
+"start": 36.82,
+"end": 37.14
+},
+{
+"text": "Tres",
+"start": 37.46,
+"end": 37.64
+},
+{
+"text": "empleados",
+"start": 37.64,
+"end": 37.98
+},
+{
+"text": "y",
+"start": 37.98,
+"end": 38.18
+},
+{
+"text": "medio",
+"start": 38.18,
+"end": 38.38
+},
+{
+"text": "con",
+"start": 38.38,
+"end": 38.6
+},
+{
+"text": "carga",
+"start": 38.6,
+"end": 38.82
+},
+{
+"text": "hacia",
+"start": 38.82,
+"end": 38.96
+},
+{
+"text": "Ginaldo,",
+"start": 38.96,
+"end": 39.46
+},
+{
+"text": "7",
+"start": 39.76,
+"end": 39.88
+},
+{
+"text": ".700",
+"start": 39.88,
+"end": 40.54
+},
+{
+"text": ".000.",
+"start": 40.54,
+"end": 41.18
+},
+{
+"text": "Alquiler,",
+"start": 41.34,
+"end": 41.78
+},
+{
+"text": "la",
+"start": 41.96,
+"end": 42.06
+},
+{
+"text": "luz",
+"start": 42.06,
+"end": 42.14
+},
+{
+"text": "de",
+"start": 42.14,
+"end": 42.28
+},
+{
+"text": "los",
+"start": 42.28,
+"end": 42.42
+},
+{
+"text": "freezers,",
+"start": 42.42,
+"end": 42.88
+},
+{
+"text": "contador,",
+"start": 43.06,
+"end": 43.6
+},
+{
+"text": "alarma,",
+"start": 43.78,
+"end": 44.3
+},
+{
+"text": "Ingresos",
+"start": 44.54,
+"end": 44.86
+},
+{
+"text": "Brutos,",
+"start": 44.86,
+"end": 45.24
+},
+{
+"text": "el",
+"start": 45.42,
+"end": 45.56
+},
+{
+"text": "posnet.",
+"start": 45.56,
+"end": 45.96
+},
+{
+"text": "Te",
+"start": 46.28,
+"end": 46.46
+},
+{
+"text": "quedan",
+"start": 46.46,
+"end": 47.2
+},
+{
+"text": "casi",
+"start": 47.2,
+"end": 47.56
+},
+{
+"text": "8",
+"start": 47.56,
+"end": 47.84
+},
+{
+"text": "millones.",
+"start": 47.84,
+"end": 48.24
+},
+{
+"text": "En",
+"start": 48.62,
+"end": 48.8
+},
+{
+"text": "un",
+"start": 48.8,
+"end": 48.98
+},
+{
+"text": "solo",
+"start": 48.98,
+"end": 49.16
+},
+{
+"text": "mes.",
+"start": 49.16,
+"end": 49.48
+},
+{
+"text": "3.",
+"start": 49.84,
+"end": 50.16
+},
+{
+"text": "Llega",
+"start": 50.42,
+"end": 50.7
+},
+{
+"text": "julio.",
+"start": 50.7,
+"end": 51.32
+},
+{
+"text": "El",
+"start": 51.46,
+"end": 51.62
+},
+{
+"text": "helado",
+"start": 51.62,
+"end": 51.86
+},
+{
+"text": "no",
+"start": 51.86,
+"end": 52.0
+},
+{
+"text": "se",
+"start": 52.0,
+"end": 52.1
+},
+{
+"text": "vende",
+"start": 52.1,
+"end": 52.24
+},
+{
+"text": "igual",
+"start": 52.24,
+"end": 52.42
+},
+{
+"text": "todo",
+"start": 52.42,
+"end": 52.6
+},
+{
+"text": "el",
+"start": 52.6,
+"end": 52.7
+},
+{
+"text": "año.",
+"start": 52.7,
+"end": 52.86
+},
+{
+"text": "En",
+"start": 53.34,
+"end": 53.5
+},
+{
+"text": "julio",
+"start": 53.5,
+"end": 53.88
+},
+{
+"text": "el",
+"start": 53.88,
+"end": 54.12
+},
+{
+"text": "mismo",
+"start": 54.12,
+"end": 54.34
+},
+{
+"text": "local",
+"start": 54.34,
+"end": 54.64
+},
+{
+"text": "vende",
+"start": 54.64,
+"end": 54.92
+},
+{
+"text": "la",
+"start": 54.92,
+"end": 55.1
+},
+{
+"text": "mitad,",
+"start": 55.1,
+"end": 55.28
+},
+{
+"text": "20",
+"start": 55.7,
+"end": 55.94
+},
+{
+"text": "millones.",
+"start": 55.94,
+"end": 56.36
+},
+{
+"text": "Ya",
+"start": 56.72,
+"end": 56.9
+},
+{
+"text": "bajaste",
+"start": 56.9,
+"end": 57.18
+},
+{
+"text": "a",
+"start": 57.18,
+"end": 57.28
+},
+{
+"text": "dos",
+"start": 57.28,
+"end": 57.42
+},
+{
+"text": "empleados.",
+"start": 57.42,
+"end": 57.9
+},
+{
+"text": "Pero",
+"start": 57.9,
+"end": 58.38
+},
+{
+"text": "el",
+"start": 58.38,
+"end": 58.64
+},
+{
+"text": "alquiler",
+"start": 58.64,
+"end": 58.88
+},
+{
+"text": "es",
+"start": 58.88,
+"end": 59.0
+},
+{
+"text": "el",
+"start": 59.0,
+"end": 59.12
+},
+{
+"text": "mismo.",
+"start": 59.12,
+"end": 59.36
+},
+{
+"text": "Los",
+"start": 59.66,
+"end": 59.78
+},
+{
+"text": "freezers",
+"start": 59.78,
+"end": 60.08
+},
+{
+"text": "siguen",
+"start": 60.08,
+"end": 60.34
+},
+{
+"text": "prendidos.",
+"start": 60.34,
+"end": 61.0
+},
+{
+"text": "Y",
+"start": 61.22,
+"end": 61.38
+},
+{
+"text": "los",
+"start": 61.38,
+"end": 61.54
+},
+{
+"text": "45",
+"start": 61.54,
+"end": 61.96
+},
+{
+"text": "kilos",
+"start": 61.96,
+"end": 62.22
+},
+{
+"text": "por",
+"start": 62.22,
+"end": 62.38
+},
+{
+"text": "semana,",
+"start": 62.38,
+"end": 62.7
+},
+{
+"text": "también.",
+"start": 62.96,
+"end": 63.2
+},
+{
+"text": "Te",
+"start": 63.56,
+"end": 63.68
+},
+{
+"text": "quedan",
+"start": 63.68,
+"end": 64.14
+},
+{
+"text": "2",
+"start": 64.14,
+"end": 64.36
+},
+{
+"text": "millones.",
+"start": 64.36,
+"end": 64.68
+},
+{
+"text": "Lo",
+"start": 65.1,
+"end": 65.26
+},
+{
+"text": "mismo",
+"start": 65.26,
+"end": 65.4
+},
+{
+"text": "que",
+"start": 65.4,
+"end": 65.52
+},
+{
+"text": "le",
+"start": 65.52,
+"end": 65.66
+},
+{
+"text": "pagas",
+"start": 65.66,
+"end": 65.8
+},
+{
+"text": "a",
+"start": 65.8,
+"end": 65.88
+},
+{
+"text": "tu",
+"start": 65.88,
+"end": 65.96
+},
+{
+"text": "empleado.",
+"start": 65.96,
+"end": 66.38
+},
+{
+"text": "Y",
+"start": 66.76,
+"end": 66.86
+},
+{
+"text": "vos",
+"start": 66.86,
+"end": 66.98
+},
+{
+"text": "estás",
+"start": 66.98,
+"end": 67.18
+},
+{
+"text": "ahí",
+"start": 67.18,
+"end": 67.44
+},
+{
+"text": "todo",
+"start": 67.44,
+"end": 67.66
+},
+{
+"text": "el",
+"start": 67.66,
+"end": 67.8
+},
+{
+"text": "día.",
+"start": 67.8,
+"end": 68.0
+},
+{
+"text": "Y",
+"start": 68.34,
+"end": 68.52
+},
+{
+"text": "si",
+"start": 68.52,
+"end": 68.62
+},
+{
+"text": "ese",
+"start": 68.62,
+"end": 68.76
+},
+{
+"text": "julio",
+"start": 68.76,
+"end": 69.02
+},
+{
+"text": "vende",
+"start": 69.02,
+"end": 69.2
+},
+{
+"text": "un",
+"start": 69.2,
+"end": 69.36
+},
+{
+"text": "poco",
+"start": 69.36,
+"end": 69.56
+},
+{
+"text": "menos,",
+"start": 69.56,
+"end": 70.02
+},
+{
+"text": "18",
+"start": 70.28,
+"end": 70.64
+},
+{
+"text": "millones.",
+"start": 70.64,
+"end": 71.02
+},
+{
+"text": "Te",
+"start": 71.42,
+"end": 71.54
+},
+{
+"text": "queda",
+"start": 71.54,
+"end": 71.7
+},
+{
+"text": "uno.",
+"start": 71.7,
+"end": 72.0
+},
+{
+"text": "16",
+"start": 72.34,
+"end": 72.78
+},
+{
+"text": ".300",
+"start": 72.78,
+"end": 73.56
+},
+{
+"text": ".000.",
+"start": 73.56,
+"end": 74.16
+},
+{
+"text": "15",
+"start": 74.24,
+"end": 74.68
+},
+{
+"text": ".0.",
+"start": 74.68,
+"end": 75.34
+},
+{
+"text": "¿Por",
+"start": 75.58,
+"end": 75.82
+},
+{
+"text": "qué?",
+"start": 75.82,
+"end": 76.0
+},
+{
+"text": "Porque",
+"start": 76.22,
+"end": 76.48
+},
+{
+"text": "de",
+"start": 76.48,
+"end": 76.66
+},
+{
+"text": "cada",
+"start": 76.66,
+"end": 76.86
+},
+{
+"text": "100",
+"start": 76.86,
+"end": 77.06
+},
+{
+"text": "pesos",
+"start": 77.06,
+"end": 77.3
+},
+{
+"text": "que",
+"start": 77.3,
+"end": 77.54
+},
+{
+"text": "entran",
+"start": 77.54,
+"end": 77.8
+},
+{
+"text": "después",
+"start": 77.8,
+"end": 78.1
+},
+{
+"text": "del",
+"start": 78.1,
+"end": 78.34
+},
+{
+"text": "IVA,",
+"start": 78.34,
+"end": 78.54
+},
+{
+"text": "el",
+"start": 78.6,
+"end": 78.7
+},
+{
+"text": "helado",
+"start": 78.7,
+"end": 78.92
+},
+{
+"text": "y",
+"start": 78.92,
+"end": 79.02
+},
+{
+"text": "los",
+"start": 79.02,
+"end": 79.22
+},
+{
+"text": "impuestos,",
+"start": 79.22,
+"end": 79.66
+},
+{
+"text": "te",
+"start": 79.8,
+"end": 79.92
+},
+{
+"text": "quedan",
+"start": 79.92,
+"end": 80.16
+},
+{
+"text": "46.",
+"start": 80.16,
+"end": 80.66
+},
+{
+"text": "Y",
+"start": 81.04,
+"end": 81.24
+},
+{
+"text": "con",
+"start": 81.24,
+"end": 81.44
+},
+{
+"text": "eso",
+"start": 81.44,
+"end": 81.56
+},
+{
+"text": "tenés",
+"start": 81.56,
+"end": 81.76
+},
+{
+"text": "que",
+"start": 81.76,
+"end": 81.88
+},
+{
+"text": "pagar",
+"start": 81.88,
+"end": 82.06
+},
+{
+"text": "más",
+"start": 82.06,
+"end": 82.26
+},
+{
+"text": "de",
+"start": 82.26,
+"end": 82.46
+},
+{
+"text": "7",
+"start": 82.46,
+"end": 82.64
+},
+{
+"text": "millones",
+"start": 82.64,
+"end": 82.94
+},
+{
+"text": "fijos.",
+"start": 82.94,
+"end": 83.38
+},
+{
+"text": "Entonces,",
+"start": 83.7,
+"end": 84.02
+},
+{
+"text": "¿por",
+"start": 84.06,
+"end": 84.26
+},
+{
+"text": "qué",
+"start": 84.26,
+"end": 84.34
+},
+{
+"text": "la",
+"start": 84.34,
+"end": 84.56
+},
+{
+"text": "abren?",
+"start": 84.56,
+"end": 84.76
+},
+{
+"text": "Porque",
+"start": 85.06,
+"end": 85.3
+},
+{
+"text": "la",
+"start": 85.3,
+"end": 85.5
+},
+{
+"text": "cuenta",
+"start": 85.5,
+"end": 85.68
+},
+{
+"text": "se",
+"start": 85.68,
+"end": 85.84
+},
+{
+"text": "hace",
+"start": 85.84,
+"end": 85.96
+},
+{
+"text": "por",
+"start": 85.96,
+"end": 86.18
+},
+{
+"text": "año,",
+"start": 86.18,
+"end": 86.44
+},
+{
+"text": "no",
+"start": 86.64,
+"end": 86.82
+},
+{
+"text": "por",
+"start": 86.82,
+"end": 87.0
+},
+{
+"text": "mes.",
+"start": 87.0,
+"end": 87.2
+},
+{
+"text": "Sumando",
+"start": 87.2,
+"end": 87.96
+},
+{
+"text": "todo",
+"start": 87.96,
+"end": 88.18
+},
+{
+"text": "el",
+"start": 88.18,
+"end": 88.32
+},
+{
+"text": "año,",
+"start": 88.32,
+"end": 88.48
+},
+{
+"text": "ese",
+"start": 88.64,
+"end": 88.76
+},
+{
+"text": "local",
+"start": 88.76,
+"end": 88.96
+},
+{
+"text": "deja",
+"start": 88.96,
+"end": 89.16
+},
+{
+"text": "48",
+"start": 89.16,
+"end": 89.72
+},
+{
+"text": "millones.",
+"start": 89.72,
+"end": 90.2
+},
+{
+"text": "4",
+"start": 90.62,
+"end": 90.86
+},
+{
+"text": "por",
+"start": 90.86,
+"end": 91.0
+},
+{
+"text": "mes.",
+"start": 91.0,
+"end": 91.24
+},
+{
+"text": "Recupieras",
+"start": 91.64,
+"end": 92.0
+},
+{
+"text": "lo",
+"start": 92.0,
+"end": 92.12
+},
+{
+"text": "que",
+"start": 92.12,
+"end": 92.22
+},
+{
+"text": "pusiste",
+"start": 92.22,
+"end": 92.52
+},
+{
+"text": "en",
+"start": 92.52,
+"end": 92.68
+},
+{
+"text": "menos",
+"start": 92.68,
+"end": 92.84
+},
+{
+"text": "de",
+"start": 92.84,
+"end": 92.98
+},
+{
+"text": "dos",
+"start": 92.98,
+"end": 93.1
+},
+{
+"text": "años.",
+"start": 93.1,
+"end": 93.38
+},
+{
+"text": "Y",
+"start": 93.74,
+"end": 93.88
+},
+{
+"text": "fíjate",
+"start": 93.88,
+"end": 94.16
+},
+{
+"text": "esto.",
+"start": 94.16,
+"end": 94.38
+},
+{
+"text": "Hay",
+"start": 94.68,
+"end": 94.82
+},
+{
+"text": "2",
+"start": 94.82,
+"end": 95.04
+},
+{
+"text": ".000",
+"start": 95.04,
+"end": 95.16
+},
+{
+"text": "locales",
+"start": 95.16,
+"end": 95.64
+},
+{
+"text": "y",
+"start": 95.64,
+"end": 95.76
+},
+{
+"text": "1",
+"start": 95.76,
+"end": 95.92
+},
+{
+"text": ".000",
+"start": 95.92,
+"end": 96.0
+},
+{
+"text": "dueños.",
+"start": 96.0,
+"end": 96.42
+},
+{
+"text": "El",
+"start": 96.7,
+"end": 96.82
+},
+{
+"text": "dueño",
+"start": 96.82,
+"end": 97.04
+},
+{
+"text": "promedio",
+"start": 97.04,
+"end": 97.4
+},
+{
+"text": "no",
+"start": 97.4,
+"end": 97.56
+},
+{
+"text": "tiene",
+"start": 97.56,
+"end": 97.72
+},
+{
+"text": "un",
+"start": 97.72,
+"end": 97.98
+},
+{
+"text": "grido.",
+"start": 97.98,
+"end": 98.26
+},
+{
+"text": "Tiene",
+"start": 98.5,
+"end": 98.7
+},
+{
+"text": "dos.",
+"start": 98.7,
+"end": 98.96
+},
+{
+"text": "Dos",
+"start": 99.32,
+"end": 99.52
+},
+{
+"text": "locales.",
+"start": 99.52,
+"end": 100.14
+},
+{
+"text": "8",
+"start": 100.28,
+"end": 100.52
+},
+{
+"text": "millones",
+"start": 100.52,
+"end": 100.76
+},
+{
+"text": "por",
+"start": 100.76,
+"end": 100.94
+},
+{
+"text": "mes.",
+"start": 100.94,
+"end": 101.18
+},
+{
+"text": "Antes",
+"start": 101.56,
+"end": 101.74
+},
+{
+"text": "de",
+"start": 101.74,
+"end": 101.88
+},
+{
+"text": "firmar",
+"start": 101.88,
+"end": 102.24
+},
+{
+"text": "esta",
+"start": 102.24,
+"end": 102.46
+},
+{
+"text": "o",
+"start": 102.46,
+"end": 102.6
+},
+{
+"text": "cualquier",
+"start": 102.6,
+"end": 102.92
+},
+{
+"text": "franquicia,",
+"start": 102.92,
+"end": 103.46
+},
+{
+"text": "pedí",
+"start": 103.82,
+"end": 104.0
+},
+{
+"text": "tres",
+"start": 104.0,
+"end": 104.2
+},
+{
+"text": "cosas",
+"start": 104.2,
+"end": 104.42
+},
+{
+"text": "por",
+"start": 104.42,
+"end": 104.62
+},
+{
+"text": "escrito.",
+"start": 104.62,
+"end": 104.9
+},
+{
+"text": "¿A",
+"start": 105.36,
+"end": 105.5
+},
+{
+"text": "cuánto",
+"start": 105.5,
+"end": 105.74
+},
+{
+"text": "te",
+"start": 105.74,
+"end": 105.9
+},
+{
+"text": "venden",
+"start": 105.9,
+"end": 106.12
+},
+{
+"text": "el",
+"start": 106.12,
+"end": 106.34
+},
+{
+"text": "kilo?",
+"start": 106.34,
+"end": 106.48
+},
+{
+"text": "¿Cuántos",
+"start": 106.9,
+"end": 107.34
+},
+{
+"text": "kilos",
+"start": 107.34,
+"end": 107.52
+},
+{
+"text": "vendió",
+"start": 107.52,
+"end": 107.8
+},
+{
+"text": "ese",
+"start": 107.8,
+"end": 107.98
+},
+{
+"text": "local?",
+"start": 107.98,
+"end": 108.3
+},
+{
+"text": "Més",
+"start": 108.62,
+"end": 108.84
+},
+{
+"text": "por",
+"start": 108.84,
+"end": 109.12
+},
+{
+"text": "mes",
+"start": 109.12,
+"end": 109.32
+},
+{
+"text": "el",
+"start": 109.32,
+"end": 109.6
+},
+{
+"text": "último",
+"start": 109.6,
+"end": 109.88
+},
+{
+"text": "año.",
+"start": 109.88,
+"end": 110.14
+},
+{
+"text": "¿Y",
+"start": 110.48,
+"end": 110.7
+},
+{
+"text": "cuánto",
+"start": 110.7,
+"end": 111.06
+},
+{
+"text": "vale",
+"start": 111.06,
+"end": 111.2
+},
+{
+"text": "el",
+"start": 111.2,
+"end": 111.4
+},
+{
+"text": "canon",
+"start": 111.4,
+"end": 111.6
+},
+{
+"text": "en",
+"start": 111.6,
+"end": 111.92
+},
+{
+"text": "pesos?",
+"start": 111.92,
+"end": 112.2
+},
+{
+"text": "Después,",
+"start": 112.7,
+"end": 113.06
+},
+{
+"text": "hazé",
+"start": 113.26,
+"end": 113.4
+},
+{
+"text": "tu",
+"start": 113.4,
+"end": 113.46
+},
+{
+"text": "cuenta",
+"start": 113.46,
+"end": 113.74
+},
+{
+"text": "de",
+"start": 113.74,
+"end": 113.98
+},
+{
+"text": "julio,",
+"start": 113.98,
+"end": 114.3
+},
+{
+"text": "no",
+"start": 114.42,
+"end": 114.62
+},
+{
+"text": "la",
+"start": 114.62,
+"end": 114.78
+},
+{
+"text": "de",
+"start": 114.78,
+"end": 114.9
+},
+{
+"text": "enero.",
+"start": 114.9,
+"end": 115.14
+},
+{
+"text": "Tu",
+"start": 115.14,
+"end": 115.56
+},
+{
+"text": "gasto",
+"start": 115.56,
+"end": 115.98
+},
+{
+"text": "fijos",
+"start": 115.98,
+"end": 116.46
+},
+{
+"text": "dividió",
+"start": 116.46,
+"end": 116.94
+},
+{
+"text": "lo",
+"start": 116.94,
+"end": 117.1
+},
+{
+"text": "que",
+"start": 117.1,
+"end": 117.16
+},
+{
+"text": "te",
+"start": 117.16,
+"end": 117.4
+},
+{
+"text": "queda",
+"start": 117.4,
+"end": 117.54
+},
+{
+"text": "de",
+"start": 117.54,
+"end": 117.78
+},
+{
+"text": "cada",
+"start": 117.78,
+"end": 118.0
+},
+{
+"text": "100",
+"start": 118.0,
+"end": 118.34
+},
+{
+"text": "pesos.",
+"start": 118.34,
+"end": 118.74
+},
+{
+"text": "Ese",
+"start": 119.2,
+"end": 119.5
+},
+{
+"text": "es",
+"start": 119.5,
+"end": 119.74
+},
+{
+"text": "el",
+"start": 119.74,
+"end": 119.9
+},
+{
+"text": "mínimo",
+"start": 119.9,
+"end": 120.12
+},
+{
+"text": "que",
+"start": 120.12,
+"end": 120.3
+},
+{
+"text": "tenés",
+"start": 120.3,
+"end": 120.5
+},
+{
+"text": "que",
+"start": 120.5,
+"end": 120.6
+},
+{
+"text": "vender",
+"start": 120.6,
+"end": 120.8
+},
+{
+"text": "en",
+"start": 120.8,
+"end": 120.96
+},
+{
+"text": "tu",
+"start": 120.96,
+"end": 121.06
+},
+{
+"text": "peor",
+"start": 121.06,
+"end": 121.36
+},
+{
+"text": "mes.",
+"start": 121.36,
+"end": 121.5
+},
+{
+"text": "¿Abrirías",
+"start": 122.0,
+"end": 122.42
+},
+{
+"text": "un",
+"start": 122.42,
+"end": 122.64
+},
+{
+"text": "grido?",
+"start": 122.64,
+"end": 122.84
+},
+{
+"text": "Coméntalo.",
+"start": 123.32,
+"end": 123.8
+},
+{
+"text": "Seguime",
+"start": 124.18,
+"end": 124.52
+},
+{
+"text": "para",
+"start": 124.52,
+"end": 124.78
+},
+{
+"text": "más",
+"start": 124.78,
+"end": 124.96
+},
+{
+"text": "estrategias",
+"start": 124.96,
+"end": 125.42
+},
+{
+"text": "como",
+"start": 125.42,
+"end": 125.6
+},
+{
+"text": "esta.",
+"start": 125.6,
+"end": 125.86
+}
+]
