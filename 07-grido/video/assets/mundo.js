@@ -76,6 +76,10 @@ set.traverse((o) => {
   MATS.push([o.material, o.material.color.clone(), brilla]); o.receiveShadow = true;
   if (/^(copa|tronco|cantero)/.test(o.name) || /^(copa|tronco|cantero)/.test(o.parent?.name || "")) o.visible = false;
 });
+// lo que quedó del local del reel 03 delante del frente (vidrios/toldos translúcidos): se oculta
+{ const b = new THREE.Box3(), c = new THREE.Vector3(); set.updateMatrixWorld(true);
+  set.traverse((o) => { if (!o.isMesh) return; b.setFromObject(o); b.getCenter(c);
+    if (c.x > -9.2 && c.x < -1.6 && c.z > -1.9 && c.z < 0.6 && c.y > 0.4 && (o.material.transparent || b.max.y - b.min.y < 1.6)) o.visible = false; }); }
 // vereda de enfrente (donde está la cámara) y pasto
 const losaMat = new THREE.MeshStandardMaterial({ roughness: 0.9 });
 { const losa = tex(512, 512, (c, w, h) => { c.fillStyle = "#A39C90"; c.fillRect(0, 0, w, h); c.strokeStyle = "#8C857A"; c.lineWidth = 6; for (let i = 0; i <= 4; i++) { c.beginPath(); c.moveTo(i * 128, 0); c.lineTo(i * 128, h); c.stroke(); c.beginPath(); c.moveTo(0, i * 128); c.lineTo(w, i * 128); c.stroke(); } });
@@ -230,7 +234,7 @@ const BALDES = [];
     const k = i * 2 + f; const x = -2.0 + i * 0.5, z = -0.25 - f * 0.4;
     const b = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.18, 0.34), metal); b.position.set(x, 0.92, z); g.add(b);
     const geo = new THREE.SphereGeometry(0.2, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2); const p = geo.attributes.position;
-    for (let j = 0; j < p.count; j++) { const vx = p.getX(j), vy = p.getY(j), vz = p.getZ(j); const n = 1 + 0.12 * Math.sin(vx * 31 + k) * Math.cos(vz * 27 - k) + 0.06 * Math.sin(vy * 40 + vx * 13); p.setXYZ(j, vx * n * 1.05, vy * n * 0.55, vz * n * 0.82); }
+    for (let j = 0; j < p.count; j++) { const vx = p.getX(j), vy = p.getY(j), vz = p.getZ(j); const n = 1 + 0.12 * Math.sin(vx * 31 + k) * Math.cos(vz * 27 - k) + 0.06 * Math.sin(vy * 40 + vx * 13); p.setXYZ(j, vx * n * 1.0, vy * n * 0.85, vz * n * 0.8); }
     geo.computeVertexNormals();
     const cr = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: SABORES[k][1], roughness: 0.75 })); cr.position.set(x, 1.0, z); cr.castShadow = true; g.add(cr);
     const pala = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.008, 0.16), new THREE.MeshStandardMaterial({ color: "#E9ECF0", metalness: 0.6, roughness: 0.3 })); pala.position.set(x + 0.12, 1.06, z); pala.rotation.x = -0.5; g.add(pala);
@@ -382,9 +386,9 @@ const PL = [
   [T.peroAlq, "hel", [HX + 0.4, 1.9, VZ + 3.9], [HX + 0.1, 1.85, VZ + 3.6], [HX - 3.0, 0.7, 2.5], [HX - 3.0, 0.7, 2.4], 42, 0.002, "freezersInv"],
   [T.kilosTamb, "ofi", [BX + 1.2, 1.2, BZ + 2.0], [BX + 1.0, 1.15, BZ + 1.7], [BX, 0.7, BZ - 0.1], [BX, 0.7, BZ - 0.1], 42, 0.003, "balanza2"],
   [T.dosM, "ofi", [OX - 0.08, MESA + 0.78, 0.5], [OX - 0.08, MESA + 0.72, 0.46], [OX - 0.08, MESA, 0.08], [OX - 0.08, MESA, 0.07], 38, 0.005, "ticketInv"],
-  [T.todoDia, "hel", [HX - 1.2, 2.0, VZ + 3.4], [HX - 0.9, 1.95, VZ + 2.8], [LV[0], 1.25, LV[1]], [LV[0], 1.3, LV[1]], 38, 0.003, "solo"],
+  [T.todoDia, "hel", [HX - 0.7, 2.45, VZ + 2.0], [HX - 0.5, 2.4, VZ + 1.6], [LV[0], 1.45, LV[1]], [LV[0], 1.5, LV[1]], 38, 0.003, "solo"],
   [T.siVende, "calle", [-4.6, 1.4, 7.6], [-5.0, 1.6, 6.0], [-5.7, 2.4, -1.7], [-5.7, 2.6, -1.7], 36, 0.0015, "titila"],
-  [T.porque, "ofi", [OX + 0.0, MESA + 0.95, 0.3], [OX + 0.0, MESA + 0.88, 0.26], [OX + 0.0, MESA, 0.03], [OX + 0.0, MESA, 0.03], 32, 0.004, "billete"],
+  [T.porque, "ofi", [OX + 0.0, MESA + 0.62, 0.22], [OX + 0.0, MESA + 0.58, 0.2], [OX + 0.0, MESA, 0.03], [OX + 0.0, MESA, 0.03], 40, 0.004, "billete"],
   // ¿POR QUÉ LA ABREN?
   [T.entonces, "calle", [3.5, 9.0, 17.0], [0.5, 7.0, 14.0], [-5.2, 1.5, -1.6], [-5.4, 1.8, -1.6], 40, 0.0005, "anio"],
   [T.fijate, "ofi", [OX + 0.0, MESA + 0.62, 0.2], [OX + 0.0, MESA + 0.56, 0.16], [OX + 0.0, MESA, 0.05], [OX + 0.0, MESA, 0.05], 40, 0.004, "mapa"],
@@ -525,7 +529,7 @@ export function render(t, oscuro = 0) {
   }
   if (hel) {
     // la fila: 6 en enero, 0-1 en julio
-    let cant = escn === "timelapse" ? 6 : escn === "precios" || escn === "lucas" || escn === "vitrina" ? 4 : INVIERNO.has(escn) ? (escn === "invierno" ? 1 : 0) : 3;
+    let cant = escn === "timelapse" ? 6 : escn === "precios" ? 1 : escn === "lucas" || escn === "vitrina" ? 4 : INVIERNO.has(escn) ? (escn === "invierno" ? 1 : 0) : 3;
     const vel = escn === "timelapse" ? 3 : 1;
     CLIENTES.forEach((p, k) => { if (k >= cant) return; p.o.visible = true;
       // avanzan un lugar cada ~6 s: el primero se va hacia la puerta y vuelve al final (seek-safe)
