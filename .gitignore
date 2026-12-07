@@ -5,3 +5,5 @@
 **/tramo-*.mp4
 **/.hyperframes/
 __pycache__/
+**/voz/*.wav
+**/voz/*.log
