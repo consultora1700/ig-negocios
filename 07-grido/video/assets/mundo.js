@@ -509,8 +509,8 @@ export function render(t, oscuro = 0) {
   const encendido = escn === "noche" && i === 0 ? sstep(0.4, 1.6, t) : 1;
   const titila = escn === "titila" ? (Math.sin(t * 31) > 0.2 || (t - t0) > 1.6 ? 0.25 : 1) * (0.6 + 0.4 * Math.sin(t * 7)) : 1;
   const cierra = escn === "cierra" ? eo((t - t0 - 0.6) / 2.2) : 0;
-  logoMat.color.setScalar(mix(0.25, 1, encendido) * titila); haloLogo.material.opacity = encendido * titila * 0.5 * n; haloLogo.visible = calle;
-  luzFrente.intensity = calle ? 3 * encendido * titila * (n ? 1 : 0.3) : 0;
+  logoMat.color.setScalar(mix(0.25, 1, encendido) * titila); haloLogo.material.opacity = encendido * titila * 0.22 * n; haloLogo.visible = calle;
+  luzFrente.intensity = calle ? 1.4 * encendido * titila * (n ? 1 : 0.3) : 0;
   PERSIANA.position.y = 1.25 + (1 - cierra) * 2.45; PERSIANA.visible = cierra > 0.001;
   FAROLES.forEach(([p, h]) => { p.intensity = n * 14; h.material.opacity = n; h.visible = n > 0.01; });
   VENT.opacity = n * 0.95;
@@ -590,7 +590,7 @@ export function render(t, oscuro = 0) {
   cielo.setRGB(...(n ? [0.02, 0.035, 0.09] : [mix(0.55, 0.42, inv), mix(0.72, 0.46, inv), mix(0.92, 0.52, inv)]));
   renderer.toneMappingExposure = calle ? (n ? 1.25 : 1.0) : ofi ? 1.05 : 0.95;
   bokeh.uniforms.focus.value = cam.position.distanceTo(cm); bokeh.uniforms.aperture.value = P[7]; bokeh.uniforms.maxblur.value = 0.014;
-  bloom.strength = calle ? (n ? 0.45 : 0.15) : hel ? 0.08 : 0.12;
+  bloom.strength = calle ? (n ? 0.25 : 0.12) : hel ? 0.08 : 0.12;
   gtao.enabled = !calle; // en la calle los halos (sprites) ensucian el AO y la luz ya está horneada
   grado.uniforms.vin.value = calle ? 0.75 : 0.45; grado.uniforms.oscuro.value = oscuro; grado.uniforms.noche.value = n;
   grado.uniforms.gris.value = escn === "titila" ? 0.55 : INVIERNO.has(escn) ? 0.25 : escn === "estaciones" ? 0.3 * inv : 0;
