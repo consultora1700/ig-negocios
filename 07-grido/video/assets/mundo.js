@@ -148,7 +148,6 @@ let PERSIANA;
   const pers = tex(256, 512, (g, w, h) => { for (let y = 0; y < h; y += 16) { g.fillStyle = y % 32 ? "#8C9096" : "#7A7E84"; g.fillRect(0, y, w, 16); g.fillStyle = "#666A70"; g.fillRect(0, y + 14, w, 2); } });
   PERSIANA = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 2.45), new THREE.MeshStandardMaterial({ map: pers, metalness: 0.6, roughness: 0.5 })); PERSIANA.position.set(-0.3, 1.25, 0.18); FACH.add(PERSIANA);
   // marquesina con la sonrisa: toldo azul corto
-  const toldo = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.08, 0.9), azulFrente); toldo.position.set(-0.3, 2.55, 0.55); toldo.rotation.x = 0.18; FACH.add(toldo);
   // cartel de pie (bandera) a la derecha
   const caja = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.22, 40), azulFrente); caja.rotation.x = Math.PI / 2; caja.position.set(2.75, 3.6, 0.9); FACH.add(caja);
   const brazo = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.8), new THREE.MeshStandardMaterial({ color: "#8E949B", metalness: 0.8, roughness: 0.35 })); brazo.position.set(2.75, 4.3, 0.5); FACH.add(brazo);
@@ -234,7 +233,7 @@ const BALDES = [];
     for (let j = 0; j < p.count; j++) { const vx = p.getX(j), vy = p.getY(j), vz = p.getZ(j); const n = 1 + 0.12 * Math.sin(vx * 31 + k) * Math.cos(vz * 27 - k) + 0.06 * Math.sin(vy * 40 + vx * 13); p.setXYZ(j, vx * n * 1.05, vy * n * 0.55, vz * n * 0.82); }
     geo.computeVertexNormals();
     const cr = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: SABORES[k][1], roughness: 0.75 })); cr.position.set(x, 1.0, z); cr.castShadow = true; g.add(cr);
-    const pala = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.012, 0.22), metal); pala.position.set(x + 0.12, 1.06, z); pala.rotation.x = -0.5; g.add(pala);
+    const pala = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.008, 0.16), new THREE.MeshStandardMaterial({ color: "#E9ECF0", metalness: 0.6, roughness: 0.3 })); pala.position.set(x + 0.12, 1.06, z); pala.rotation.x = -0.5; g.add(pala);
     BALDES.push(cr);
   }
 }
@@ -267,7 +266,7 @@ const candado = new THREE.Group(); scene.add(candado);
   const cuerpo = new THREE.Mesh(new RoundedBoxGeometry(0.34, 0.28, 0.08, 3, 0.03), oro); candado.add(cuerpo);
   const arco = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.025, 12, 32, Math.PI), new THREE.MeshStandardMaterial({ color: "#C9CCD1", metalness: 1, roughness: 0.2 })); arco.position.y = 0.14; candado.add(arco);
   const ojo = new THREE.Mesh(new THREE.CircleGeometry(0.03, 16), new THREE.MeshBasicMaterial({ color: "#2A2A2A" })); ojo.position.z = 0.041; candado.add(ojo);
-  candado.position.set(HX + 2.0, 1.4, HFONDO + 0.12); candado.traverse((m) => { if (m.isMesh) m.castShadow = true; }); }
+  candado.position.set(HX + 1.6, 1.3, HFONDO + 0.12); candado.traverse((m) => { if (m.isMesh) m.castShadow = true; }); }
 // tubos del techo
 for (let k = 0; k < 3; k++) [-1.6, 1.6].forEach((x) => poner(M.mounted_fluorescent_lights, HX + x, HALTO - 0.05, -1.4 + k * 2.2, Math.PI / 2));
 const tubosMat = new THREE.MeshBasicMaterial({ color: "#FFFFFF", toneMapped: false });
@@ -336,7 +335,7 @@ const baldes45 = [];
     b.traverse((m) => { if (m.isMesh) m.castShadow = true; });
     const capa = Math.floor(k / 4), i = k % 4; const pos = capa < 2 ? [BX - 0.15 + (i % 2) * 0.3, 0.1 + capa * 0.265, BZ - 0.12 + Math.floor(i / 2) * 0.28] : [BX, 0.1 + 2 * 0.265, BZ + 0.02];
     b.userData.pos = pos; scene.add(b); baldes45.push(b); } }
-export const marcaBalanza = new THREE.Object3D(); marcaBalanza.position.set(BX, 1.45, BZ - 0.4); scene.add(marcaBalanza);
+export const marcaBalanza = new THREE.Object3D(); marcaBalanza.position.set(BX - 0.25, 0.75, BZ); scene.add(marcaBalanza);
 export const marcaLlave = new THREE.Object3D(), marcaTicket = new THREE.Object3D(), marcaRecibos = new THREE.Object3D(), marcaB54 = new THREE.Object3D(), marcaB46 = new THREE.Object3D(), marcaMapa = new THREE.Object3D(), marcaContrato = new THREE.Object3D();
 scene.add(marcaLlave, marcaTicket, marcaRecibos, marcaB54, marcaB46, marcaMapa, marcaContrato);
 
@@ -362,30 +361,30 @@ const LV = lucasVit;
 const PL = [
   // GANCHO: noche de verano, el cartel se enciende, fila en la vereda
   [T.gancho, "calle", [-1.6, 1.2, 12.5], [-3.6, 2.0, 8.2], [-5.6, 2.4, -1.7], [-5.8, 2.6, -1.7], 38, 0.0008, "noche"],
-  [T.pregunta, "hel", [HX + 0.4, 1.55, VZ + 2.6], [HX + 0.35, 1.5, VZ + 1.6], [LV[0], 1.45, LV[1]], [LV[0], 1.5, LV[1]], 36, 0.004, "lucas"],
+  [T.pregunta, "hel", [HX + 1.6, 1.95, VZ + 3.2], [HX + 1.3, 1.85, VZ + 2.4], [LV[0], 1.3, LV[1]], [LV[0], 1.35, LV[1]], 36, 0.003, "lucas"],
   // CAP. 1 — LO QUE PONÉS
   [T.necesitas, "ofi", [OX - 0.05, MESA + 0.5, 0.55], [OX - 0.08, MESA + 0.44, 0.5], [OX - 0.1, MESA, 0.18], [OX - 0.1, MESA, 0.18], 34, 0.006, "llave"],
   [T.porcentaje, "ofi", [BX + 1.3, 1.3, BZ + 2.2], [BX + 0.9, 1.15, BZ + 1.7], [BX, 0.55, BZ], [BX, 0.6, BZ], 40, 0.003, "balanza"],
   [T.compras, "calle", [-0.6, 1.4, 9.0], [-1.6, 1.6, 7.6], [-5.0, 1.8, 0.8], [-5.2, 1.9, 0.6], 40, 0.001, "camion"],
-  [T.precio, "hel", [HX + 0.9, 1.75, VZ + 1.2], [HX + 1.1, 1.85, VZ + 0.6], [HX + 1.2, 1.75, HFONDO], [HX + 1.4, 1.75, HFONDO], 40, 0.003, "precios"],
+  [T.precio, "hel", [HX + 0.7, 1.9, VZ + 2.4], [HX + 0.8, 1.9, VZ + 1.9], [HX + 0.8, 1.7, HFONDO], [HX + 0.9, 1.7, HFONDO], 40, 0.002, "precios"],
   // CAP. 2 — UN MES DE ENERO
   [T.tomemos, "hel", [HX + 0.6, 7.0, VZ + 3.6], [HX + 0.6, 7.4, VZ + 3.0], [HX + 0.4, 0, VZ + 1.0], [HX + 0.4, 0, VZ + 0.8], 50, 0.0003, "timelapse"],
-  [T.kilos, "hel", [HX - 0.4, 1.55, VZ + 0.75], [HX - 0.1, 1.5, VZ + 0.6], [HX - 0.5, 0.95, VZ - 0.5], [HX - 0.1, 0.95, VZ - 0.5], 40, 0.006, "vitrina"],
+  [T.kilos, "hel", [HX - 1.6, 1.85, VZ + 1.3], [HX - 1.2, 1.8, VZ + 1.15], [HX + 0.2, 0.95, VZ - 0.6], [HX + 0.5, 0.95, VZ - 0.6], 42, 0.003, "vitrina"],
   [T.iva, "ofi", [OX + 0.0, MESA + 0.62, 0.42], [OX + 0.0, MESA + 0.56, 0.38], [OX + 0.0, MESA, 0.04], [OX + 0.0, MESA, 0.03], 36, 0.006, "ticket"],
-  [T.canon, "ofi", [BX + 1.0, 1.0, BZ + 1.7], [BX + 0.8, 0.95, BZ + 1.4], [BX, 0.55, BZ], [BX, 0.55, BZ], 40, 0.004, "balanza"],
+  [T.canon, "ofi", [BX + 1.2, 1.2, BZ + 2.0], [BX + 1.0, 1.15, BZ + 1.7], [BX, 0.7, BZ - 0.1], [BX, 0.7, BZ - 0.1], 42, 0.003, "balanza"],
   [T.empleados, "ofi", [OX - 0.28, MESA + 0.4, 0.5], [OX - 0.26, MESA + 0.34, 0.44], [OX - 0.28, MESA, 0.16], [OX - 0.27, MESA, 0.15], 36, 0.008, "recibos"],
-  [T.alquiler, "hel", [HX - 1.4, 1.5, VZ + 3.0], [HX - 1.8, 1.45, VZ + 2.4], [HX - 3.0, 0.8, 2.4], [HX - 3.0, 0.8, 2.2], 42, 0.003, "freezers"],
+  [T.alquiler, "hel", [HX + 0.4, 1.9, VZ + 3.9], [HX + 0.1, 1.85, VZ + 3.6], [HX - 3.0, 0.7, 2.5], [HX - 3.0, 0.7, 2.4], 42, 0.002, "freezers"],
   [T.quedan, "ofi", [OX + 0.0, MESA + 0.5, 0.5], [OX + 0.0, MESA + 0.44, 0.46], [OX + 0.0, MESA, 0.12], [OX + 0.0, MESA, 0.1], 36, 0.008, "ticket"],
   // CAP. 3 — LLEGA JULIO
   [T.cap3, "calle", [-1.4, 1.5, 9.6], [-2.4, 1.6, 8.6], [-5.4, 1.8, -1.7], [-5.5, 1.9, -1.7], 40, 0.0008, "estaciones"],
   [T.julio, "hel", [HX + 2.6, 2.3, VZ + 3.8], [HX + 2.2, 2.1, VZ + 3.2], [HX - 0.2, 1.0, VZ - 0.6], [HX - 0.2, 1.0, VZ - 0.8], 46, 0.001, "invierno"],
   [T.dosEmp, "ofi", [OX - 0.28, MESA + 0.4, 0.5], [OX - 0.26, MESA + 0.34, 0.44], [OX - 0.28, MESA, 0.16], [OX - 0.27, MESA, 0.15], 36, 0.008, "recibos2"],
-  [T.peroAlq, "hel", [HX - 1.4, 1.5, VZ + 3.0], [HX - 1.8, 1.45, VZ + 2.4], [HX - 3.0, 0.8, 2.4], [HX - 3.0, 0.8, 2.2], 42, 0.003, "freezersInv"],
-  [T.kilosTamb, "ofi", [BX + 1.0, 1.0, BZ + 1.7], [BX + 0.8, 0.95, BZ + 1.4], [BX, 0.55, BZ], [BX, 0.55, BZ], 40, 0.004, "balanza2"],
-  [T.dosM, "ofi", [OX - 0.12, MESA + 0.52, 0.46], [OX - 0.12, MESA + 0.46, 0.42], [OX - 0.12, MESA, 0.1], [OX - 0.12, MESA, 0.09], 38, 0.007, "ticketInv"],
-  [T.todoDia, "hel", [HX + 0.5, 1.5, VZ + 2.2], [HX + 0.45, 1.5, VZ + 1.5], [LV[0], 1.4, LV[1]], [LV[0], 1.45, LV[1]], 38, 0.004, "solo"],
+  [T.peroAlq, "hel", [HX + 0.4, 1.9, VZ + 3.9], [HX + 0.1, 1.85, VZ + 3.6], [HX - 3.0, 0.7, 2.5], [HX - 3.0, 0.7, 2.4], 42, 0.002, "freezersInv"],
+  [T.kilosTamb, "ofi", [BX + 1.2, 1.2, BZ + 2.0], [BX + 1.0, 1.15, BZ + 1.7], [BX, 0.7, BZ - 0.1], [BX, 0.7, BZ - 0.1], 42, 0.003, "balanza2"],
+  [T.dosM, "ofi", [OX - 0.08, MESA + 0.78, 0.5], [OX - 0.08, MESA + 0.72, 0.46], [OX - 0.08, MESA, 0.08], [OX - 0.08, MESA, 0.07], 38, 0.005, "ticketInv"],
+  [T.todoDia, "hel", [HX - 1.2, 2.0, VZ + 3.4], [HX - 0.9, 1.95, VZ + 2.8], [LV[0], 1.25, LV[1]], [LV[0], 1.3, LV[1]], 38, 0.003, "solo"],
   [T.siVende, "calle", [-4.6, 1.4, 7.6], [-5.0, 1.6, 6.0], [-5.7, 2.4, -1.7], [-5.7, 2.6, -1.7], 36, 0.0015, "titila"],
-  [T.porque, "ofi", [OX + 0.0, MESA + 0.6, 0.24], [OX + 0.0, MESA + 0.54, 0.2], [OX + 0.0, MESA, 0.03], [OX + 0.0, MESA, 0.03], 32, 0.004, "billete"],
+  [T.porque, "ofi", [OX + 0.0, MESA + 0.95, 0.3], [OX + 0.0, MESA + 0.88, 0.26], [OX + 0.0, MESA, 0.03], [OX + 0.0, MESA, 0.03], 32, 0.004, "billete"],
   // ¿POR QUÉ LA ABREN?
   [T.entonces, "calle", [3.5, 9.0, 17.0], [0.5, 7.0, 14.0], [-5.2, 1.5, -1.6], [-5.4, 1.8, -1.6], 40, 0.0005, "anio"],
   [T.fijate, "ofi", [OX + 0.0, MESA + 0.62, 0.2], [OX + 0.0, MESA + 0.56, 0.16], [OX + 0.0, MESA, 0.05], [OX + 0.0, MESA, 0.05], 40, 0.004, "mapa"],
@@ -539,12 +538,12 @@ export function render(t, oscuro = 0) {
   marcaLucas.position.copy(lucasP.o.position).add(new THREE.Vector3(0, 1.95, 0));
   // --- heladería: baldes que se vacían (enero) y luz fría en invierno ---
   const vacia = escn === "vitrina" ? eo((t - t0 - 0.4) / 3.0) : escn === "timelapse" ? 0.5 * eo((t - t0) / 6) : 0;
-  BALDES.forEach((b, k) => { const nivel = 1 - vacia * (0.4 + 0.55 * rnd(k + 3)); b.scale.set(1, Math.max(0.15, nivel), 1); b.position.y = 1.0 - (1 - nivel) * 0.06; });
+  BALDES.forEach((b, k) => { const nivel = 1 - vacia * (0.25 + 0.35 * rnd(k + 3)); b.scale.set(1, Math.max(0.15, nivel), 1); b.position.y = 1.0 - (1 - nivel) * 0.06; });
   const invH = hel && INVIERNO.has(escn) ? 1 : 0;
   luzHel.forEach((p) => (p.intensity = hel ? mix(4.5, 3.2, invH) : 0)); solHel.intensity = hel ? 0.8 : 0;
   FREEZER_LUZ.forEach((m) => m.color.setScalar(hel ? 1 : 1));
   if (hel) { vidrioFrenteAt(invH); preciosAt(t); }
-  candado.visible = escn === "precios"; candado.position.y = 1.4 + (1 - eo((t - T.precio - 0.6) / 0.5)) * 0.6; candado.scale.setScalar(escn === "precios" ? Math.max(0.01, back((t - T.precio - 0.6) / 0.4)) : 1);
+  candado.visible = escn === "precios"; candado.position.y = 1.3 + (1 - eo((t - T.precio - 0.6) / 0.5)) * 0.6; candado.scale.setScalar(escn === "precios" ? Math.max(0.01, back((t - T.precio - 0.6) / 0.4)) : 1);
   // --- trastienda ---
   FICHA.mesh.visible = false; llave.visible = escn === "llave"; llave.position.set(OX - 0.1, MESA + 0.003, 0.18); llave.rotation.y = 0.7;
   const enBal = escn === "balanza" || escn === "balanza2";

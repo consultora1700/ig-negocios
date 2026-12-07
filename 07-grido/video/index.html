@@ -129,18 +129,18 @@
       // etiquetas colgantes: [ancla 3D, desde, hasta, clase, rótulo, valor, letra chica, dx, alto del hilo]
       const ET = [
         [Mu.marcaLlave, T.necesitas + 0.3, T.porcentaje - 0.1, "azul", "Para abrir uno", "≈ $80.000.000", "Con la 1.ª mercadería · Grido: «desde USD 60.000» (folleto 2025)", 0, 260],
-        [Mu.marcaBalanza, T.enHelado + 0.6, T.compras - 0.1, "azul", "El canon", "45 kg por semana", "Vendas o no vendas · 195 kg por mes", 0, 120],
+        [Mu.marcaBalanza, T.enHelado + 0.6, T.compras - 0.1, "azul", "El canon", "45 kg por semana", "Vendas o no vendas · 195 kg por mes", -230, 40],
         [Mu.marcaCamion, T.compras + 0.4, T.precio - 0.1, "negro", "Proveedor único", "Todo el helado, a Grido", "Solo productos de la marca (contrato, fallo CNAT 2025)", 0, 100],
         [Mu.marcaPrecios, T.precio + 0.5, T.cap2 - 0.1, "rojo", "El precio", "Lo fija Grido", "Precio de lista obligatorio (contrato)", 0, 80],
         [Mu.marcaVitrina, T.kilos + 0.3, T.iva - 0.1, "negro", "En el mes", "≈ 2.424 kg", "$40.000.000 ÷ $16.500 el kilo promedio (2x1, palitos, promos)", 0, 140],
         [Mu.marcaTicket, T.helado + 0.4, T.canon - 0.1, "rojo", "Helado comprado a Grido", "−$12.121.212", "Costo del kilo: NO público · supuesto $5.000 sin IVA", 0, 200],
-        [Mu.marcaBalanza, T.canon + 0.4, T.empleados - 0.1, "rojo", "Canon del mes", "−$975.000", "195 kg × $5.000 (supuesto)", 0, 120],
+        [Mu.marcaBalanza, T.canon + 0.4, T.empleados - 0.1, "rojo", "Canon del mes", "−$975.000", "195 kg × $5.000 (supuesto)", -230, 40],
         [Mu.marcaRecibos, T.empleados + 0.8, T.alquiler - 0.1, "rojo", "3,5 empleados", "−$7.749.000", "Convenio Pasteleros dic-2026 · ≈ $2.214.000 c/u con cargas y aguinaldo", 0, 160],
         [Mu.marcaFreezer, T.alquiler + 0.3, T.quedan - 0.1, "rojo", "Alquiler + luz + varios", "−$2.025.000", "$1.000.000 + $680.000 + $345.000 (supuestos)", 0, 140],
         [Mu.marcaVisor, T.julio + 0.8, T.dosEmp - 0.1, "negro", "Julio", "La mitad", "Invierno: el sector cae 20 % a 67 % (BAE, Cronista 2026)", 0, 120],
         [Mu.marcaRecibos, T.dosEmp + 0.5, T.peroAlq - 0.1, "negro", "En invierno", "2 empleados", "−$4.364.000", 0, 160],
         [Mu.marcaFreezer, T.freezers + 0.2, T.kilosTamb - 0.1, "rojo", "Igual que en enero", "Alquiler y luz", "Los freezers no se apagan", 0, 140],
-        [Mu.marcaBalanza, T.kilosTamb + 0.6, T.dosM - 0.1, "rojo", "Igual que en enero", "45 kg por semana", "El canon no baja en invierno", 0, 120],
+        [Mu.marcaBalanza, T.kilosTamb + 0.6, T.dosM - 0.1, "rojo", "Igual que en enero", "45 kg por semana", "El canon no baja en invierno", -230, 40],
         [Mu.marcaRecibos, T.empleado + 0.2, T.todoDia - 0.1, "rojo", "Tu empleado cuesta", "$2.182.000", "Julio · con cargas y aguinaldo", 0, 120],
         [Mu.marcaB54, T.cien + 1.0, T.entonces - 0.1, "negro", "Se van", "$54 de $100", "IVA $17,4 + helado $30,3 + IIBB y posnet $5,8", -60, 160],
         [Mu.marcaB46, T.cuarentaSeis + 0.2, T.entonces - 0.1, "azul", "Para vos", "$46", "Para sueldos, alquiler, luz y canon", 60, 300],
@@ -180,7 +180,7 @@
       const JUL = [[T.dosM, 2173163], [T.v18, 1242446], [T.v16, 311730], [T.v15, 0]];
       const ESC = [T.siVende, T.v18, T.v16, T.v15];
       const MESES = [7865325, 7865325, 6003893, 3211744, 2833595, 3103879, 2173163, 2173163, 2173163, 2833595, 3211744, 5073176];
-      const gr = $("anio-gr"); MESES.forEach((v, k) => { const d = document.createElement("div"); d.style.height = (v / 7865325 * 100) + "%"; if (k >= 5 && k <= 9) d.className = "inv"; d.innerHTML = `<span>${(v / 1e6).toFixed(1).replace(".", ",")}</span>`; gr.appendChild(d); });
+      const gr = $("anio-gr"); MESES.forEach((v, k) => { const d = document.createElement("div"); d.style.height = (v / 7865325 * 86) + "%"; if (k >= 5 && k <= 9) d.className = "inv"; d.innerHTML = `<span>${(v / 1e6).toFixed(1).replace(".", ",")}</span>`; gr.appendChild(d); });
       function quedaAt(t) {
         const tramo = (L, base) => { let v = null, desde = 0, prev = base; for (const [a, x] of L) if (t >= a) { prev = v ?? base; v = x; desde = a; } if (v === null) return null; return prev + (v - prev) * eo((t - desde) / 0.6); };
         if (t < T.julio) return tramo(PASOS, 0);
