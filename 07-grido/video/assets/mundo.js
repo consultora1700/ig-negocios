@@ -292,8 +292,10 @@ export const ROTULOS = lienzo(4096, 92); // nombres de los sabores en el borde d
 const FREEZER_LUZ = [];
 { const tapaM = new THREE.MeshPhysicalMaterial({ color: "#DDEBFA", transparent: true, opacity: 0.1, roughness: 0.05 }), aceroF = new THREE.MeshStandardMaterial({ color: "#C3C7CD", metalness: 0.95, roughness: 0.25 });
   for (let k = 0; k < 3; k++) { const g = new THREE.Group(); g.position.set(HX - 3.0, 0, 1.4 + k * 1.05); g.rotation.y = Math.PI / 2; scene.add(g);
-    const cuerpo = new THREE.Mesh(new RoundedBoxGeometry(0.98, 0.85, 0.7, 3, 0.03), new THREE.MeshStandardMaterial({ color: AZG, roughness: 0.35 })); cuerpo.position.y = 0.425; cuerpo.castShadow = cuerpo.receiveShadow = true; g.add(cuerpo);
-    const fr = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.3), new THREE.MeshBasicMaterial({ map: LOGO_B, transparent: true, toneMapped: false })); fr.scale.set(0.62, 0.62 * 0.9 * LR / 0.3, 1); fr.position.set(0, 0.45, 0.352); g.add(fr);
+    const azF = new THREE.MeshStandardMaterial({ color: AZG, roughness: 0.35 });
+    const cuerpo = new THREE.Mesh(new RoundedBoxGeometry(0.98, 0.6, 0.7, 3, 0.03), azF); cuerpo.position.y = 0.3; cuerpo.castShadow = cuerpo.receiveShadow = true; g.add(cuerpo);
+    [[0.98, 0.04, 0, 0.33], [0.98, 0.04, 0, -0.33], [0.04, 0.62, 0.47, 0], [0.04, 0.62, -0.47, 0]].forEach(([w, d, x, z]) => { const pa = new THREE.Mesh(new THREE.BoxGeometry(w, 0.27, d === 0.62 ? 0.62 : d), azF); pa.position.set(x, 0.725, z); pa.castShadow = true; g.add(pa); });
+    const fr = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.3), new THREE.MeshBasicMaterial({ map: LOGO_B, transparent: true, toneMapped: false })); fr.scale.set(0.62, 0.62 * 0.9 * LR / 0.3, 1); fr.position.set(0, 0.32, 0.352); g.add(fr);
     const t = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.02, 0.62), tapaM); t.position.y = 0.86; g.add(t);
     [[0.98, 0.03, 0.04, 0, 0.335], [0.98, 0.03, 0.04, 0, -0.335], [0.04, 0.03, 0.7, 0.47, 0], [0.04, 0.03, 0.7, -0.47, 0]].forEach(([w, h, d, x, z]) => { const r = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), aceroF); r.position.set(x, 0.865, z); g.add(r); });
     const l = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.01, 0.58), new THREE.MeshBasicMaterial({ color: "#DFF0FF", toneMapped: false })); l.position.y = 0.6; g.add(l); FREEZER_LUZ.push(l.material);
