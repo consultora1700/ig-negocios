@@ -591,6 +591,7 @@ export function render(t, oscuro = 0) {
   renderer.toneMappingExposure = calle ? (n ? 1.25 : 1.0) : ofi ? 1.05 : 0.95;
   bokeh.uniforms.focus.value = cam.position.distanceTo(cm); bokeh.uniforms.aperture.value = P[7]; bokeh.uniforms.maxblur.value = 0.014;
   bloom.strength = calle ? (n ? 0.45 : 0.15) : hel ? 0.08 : 0.12;
+  gtao.enabled = !calle; // en la calle los halos (sprites) ensucian el AO y la luz ya está horneada
   grado.uniforms.vin.value = calle ? 0.75 : 0.45; grado.uniforms.oscuro.value = oscuro; grado.uniforms.noche.value = n;
   grado.uniforms.gris.value = escn === "titila" ? 0.55 : INVIERNO.has(escn) ? 0.25 : escn === "estaciones" ? 0.3 * inv : 0;
   grado.uniforms.frio.value = INVIERNO.has(escn) || escn === "estaciones" ? inv * 0.8 : 0;
