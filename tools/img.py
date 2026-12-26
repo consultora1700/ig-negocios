@@ -9,7 +9,7 @@ modelo = sys.argv[3] if len(sys.argv) > 3 else "gemini-3.1-flash-image"
 parts = [{"text": prompt}]
 for r in sys.argv[4:]:
     parts.append({"inline_data": {"mime_type": "image/png", "data": base64.b64encode(open(r, "rb").read()).decode()}})
-body = {"contents": [{"parts": parts}], "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "1:1"}}}
+body = {"contents": [{"parts": parts}], "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": __import__("os").environ.get("ASPECT", "1:1")}}}
 url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
 for i in range(4):
     try:

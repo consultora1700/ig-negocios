@@ -1,0 +1,45 @@
+# 03 · Operadores reales, testimonios y foros (relevado el 2026-12-25)
+
+**Aviso de método:** **no pude acceder a Reddit** (r/argentina, r/merval, r/vending). La API devolvió 403 y el buscador no indexó ningún hilo argentino sobre expendedoras. Mercado Libre e Infonegocios también bloquearon la lectura automática; de Infonegocios uso solo los fragmentos del buscador. **No hay testimonios de foros argentinos en este archivo.** Si hacen falta, hay que buscarlos a mano: grupos de Facebook de «vending Argentina», comentarios de los reels de ColVending y Foschia, y r/merval o r/argentina con «expendedora».
+
+---
+
+## A. Argentina: los que dicen que funciona (y en qué condiciones)
+
+| Caso | Dato | Qué es: F o G | Fuente |
+|---|---|---|---|
+| **Punto Ya, Balcarce** (Santiago Colella, 22 años) | 4 máquinas en un local 24 h. **$32 M de facturación el primer mes**. Vende 50–60 alfajores por día y ~100 hamburguesas por día de jueves a domingo | **F**, y es el primer mes | [La Nación, 19/06/2026](https://www.lanacion.com.ar/tecnologia/abierto-las-24-horas-como-la-experiencia-online-esta-cambiando-el-funcionamiento-de-los-locales-a-la-nid19062026/) |
+| ↳ ojo | La misma nota dice que él «también comercializa máquinas expendedoras importadas» (compró 10 en China) | El caso de éxito es también vendedor de máquinas | ídem |
+| **Mandale Pizzas** (Córdoba) | 8 máquinas en el aeropuerto, supermercados Rufino y un shopping. 600 pizzas por máquina por mes a $12–14 mil, es decir **F ≈ $7,2–8,4 M por máquina por mes** (cálculo propio) | F (lo dice la empresa) | ídem |
+| **Expend Matic** (Córdoba, desde 1995) | Más de 350 máquinas, más de 100 clientes, incluidas dependencias públicas. Café, frías, snacks, sándwiches. Ve más demanda de saludable y de café de especialidad | Escala, sin cifras de ganancia | fragmento de [Infonegocios](https://infonegocios.info/default/tres-decadas-de-cafe-snacks-y-evolucion-expend-matic-suma-dos-nuevas-unidades-de-negocio-y-nuevas-generaciones) |
+| **Clínica en Quilmes** (cliente de ColVending) | «Recuperó la inversión en 3,2 meses» | Testimonio publicado en la web del vendedor | [colvending.com](https://colvending.com/) |
+| **Yellow Bear**, puntos propios | 70–80 ventas por día, ticket de $4.000, F de $5–6 M. «$5 millones son ventas netas fuera del costo de la mercadería en nuestros puntos» | F (lo dice la empresa) | [iProfesional, 01/08/2026](https://www.iprofesional.com/negocios/461089-nuevas-expendedoras-inteligentes-cuestan-9000-dolares-y-permiten-facturar-hasta-6-millones-de-pesos) |
+| **Vending Control** (software, Córdoba) | Máquinas de alto tránsito venden $300.000–1.200.000 por mes (cifras de 2025). Ganancia neta del 20–30 % (con F de $800 mil, G de $160–240 mil). Recupero de 8–14 meses en alto tránsito y de más de 2 años con mala ubicación | Es la única fuente argentina que separa F de G. Cifras viejas y en pesos de 2025 | [vendingcontrol.biz](https://vendingcontrol.biz/negocio-de-vending-machine/) |
+
+**Ubicaciones que aparecen como buenas** (Argentina): aeropuertos (Córdoba, Rosario, Ezeiza), clínicas y hospitales, empresas de más de 50 empleados, fábricas, gimnasios, universidades, terminales, estaciones de servicio de noche, countries y barrios privados, edificios, clubes. Lugares sin otra opción de consumo rápido cerca. Fuentes: iProfesional 01/08/2026, Vending Control, American Vending, La Nación.
+**Las que fallan:** las fuentes solo dicen «mala ubicación» (Vending Control; Gorman: «Most vending machines fail because of being placed in poor locations»). **[SUPUESTO]** Por la lógica del negocio, falla la calle de paso sin gente cautiva, el lugar con un kiosco o un súper chino a 50 metros, el lugar que cierra de noche o los fines de semana (oficinas, colegios en vacaciones: 2 meses de enero y febrero casi sin ventas) y el lugar donde otro operador ya tiene contrato.
+
+## B. Afuera (referencia secundaria, no son datos argentinos)
+
+### España
+- **José** (empresario, El Español, 03/05/2026): «si la máquina es capaz de vender 10 o 15 productos al día, prácticamente se está pagando sola». «En un año y medio ya se ha amortizado.» La máquina cuesta 6.000–7.000 € sin impuestos y dura 12 años. El reparto, según su director comercial Toni: «500 euros vale el producto, 500 para el cliente y otros 500 para el que distribuye» sobre una facturación de 1.500 €. Es decir, el lugar se lleva **1/3**. El nicho principal son los hoteles, cerca del ascensor o la escalera. [Nota](https://www.elespanol.com/sociedad/20260503/jose-empresario-dueno-negocio-maquinas-expendedoras-vende-productos-dia-paga-sola-kw-tni/1003744228908_0.html)
+- **La Casa de Vending** (proveedor): con una ubicación promedio, ~1.375 €/mes de F y 500–700 € de G neta (fragmento del buscador; es un dato del que vende). [Web](https://www.lacasadevending.com/cuanto-dinero-da-una-maquina-expendedora/)
+- **Por qué no se traslada a Argentina (cálculo propio, ver 00):** en España la máquina cuesta ~6.500 € y acá US$10.000. El ticket es parecido en dólares (~US$2,4 acá). Con una máquina más cara y el mismo ticket, el punto de equilibrio sube: **para recuperar en 18 meses hacen falta ~33 ventas por día, no 10–15.**
+
+### EE. UU.
+- **The Hustle** (24/06/2024; encuesta a 23 operadores y entrevistas a más de 20): **F promedio de US$309 por máquina por mes** (rango declarado de US$75–650). El operador promedio tiene 13 máquinas. Alrededor del 50 % se va en producto. Lo que cobra el lugar: 10–25 %. Tarjeta: ~5–6 %. Alyssa Howard: «It can be dog-eat-dog», «You have to treat it as a zero-sum game». Hay quien hace más de 100 llamadas antes de conseguir una ubicación decente. **Jaime Ibanez gana más con su canal de YouTube (362 mil suscriptores) que con sus máquinas.** The Vending Mentors cobra US$297 por el curso y US$97 por mes de consultoría. [Nota](https://thehustle.co/the-economics-of-vending-machines/)
+- **NAMA**, censo de 2023 (citado por Moneywise): F promedio de **US$6.284 por máquina por año** (≈ US$524/mes); «that's revenue, not take-home profit» (fragmento del buscador). [Moneywise](https://moneywise.com/managing-money/employment/vending-machine-business-debt-passive-income-schemes)
+- **PlacementScout** (27/03/2026): la mayoría de los operadores reporta una G neta de **US$50–250 por máquina por mes**. Con una máquina de US$3.000–5.000, el recupero es de 15–30 meses. Los posteos que hablan de US$5.000 por mes por máquina «no reflejan resultados típicos». [Nota](https://www.placementscout.ai/vending/blog/vending-machine-income-real-results)
+- **Reddit** (anónimo, citado por AOL; la nota hoy da 404): 3 máquinas con **~US$1.450/mes de ganancia**. Su frase: «semi-passive, like 70% passive». Es un caso suelto, no un promedio. [AOL](https://www.aol.com/articles/vending-machine-business-finally-took-193109483.html)
+
+### Los que les salió mal (EE. UU.)
+- **Akron, Ohio** (24/7 Wall St, 04/09/2026): el marido dejó su trabajo, vació el 401(k) y tomó dos préstamos sobre la casa. En 3 años acumularon **~US$1 millón de deuda**. El negocio vale como mucho **US$450.000**, que apenas cubre los equipos financiados, y les quedarían US$350.000 de deuda al 21 %. Emily: «followed the Robert Kiyosaki way… you get to get into debt to make money». [Nota](https://247wallst.com/personal-finance/2026/09/04/he-drained-our-401k-to-do-it-mom-of-4-calls-ramsey-after-vending-machine-bet-leaves-family-1-million-in-debt/)
+- **Maryland** (Vending Times): una pareja demanda a DFY Vending por un acuerdo de **US$135.000**. Afirman que solo instalaron 2 de las 5 máquinas (fragmento). [Nota](https://www.vendingtimes.com/news/maryland-couple-sues-dfy-vending-over-135k-vending-machine-deal/)
+- **Kaleb Gorman** (Substack, 18/05/2023) describe los patrones de venta engañosa: intermediarios que revenden máquinas con margen y presionan para que compres varias; «localizadores» de ubicaciones que solo hacen llamadas en frío; la «estrategia secreta» de comprar M&M's en Costco; entregas que tardan meses. Para él, lo realista es «a couple of hundred dollars for the year» por máquina. [Post](https://kalebgorman.substack.com/p/how-to-avoid-vending-machine-scams)
+- **FTC:** hay décadas de casos contra vendedores de «oportunidades de negocio» con máquinas que mentían sobre la rentabilidad. Ej.: el caso «Wolf», con una sentencia de US$31 M en 1996. [FTC](https://www.ftc.gov/news-events/news/press-releases/1996/02/ftc-wins-31-million-judgment-wolf-vending-machine-case)
+
+## C. Patrón que sale de cruzar los casos
+1. **Los que ganan tienen escala o ubicación premium:** Expend Matic con más de 350 máquinas, Mandale en el aeropuerto, Paladini en el aeropuerto, Yellow Bear con sus «puntos». Ninguno es «una máquina en un gimnasio de barrio».
+2. **Los casos de éxito más visibles los publica el que vende:** Colella vende máquinas, el testimonio de la clínica está en la web de ColVending, Ibanez gana más con YouTube que con las máquinas.
+3. **Los números honestos (EE. UU., Vending Control) dan una G de 20–30 % sobre la F**, y en EE. UU. una máquina promedio deja US$50–250 por mes.
+4. **«Pasivo» no:** «semi-passive, like 70% passive» lo dice el que le va bien.
