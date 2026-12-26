@@ -132,6 +132,7 @@
         <div id="reloj"><svg viewBox="-400 -400 800 800" id="reloj-svg"></svg><div class="cen"><b id="rl-n">0</b><small id="rl-s">VENTAS POR DÍA</small><em id="rl-e">1 cada 18 minutos</em></div></div>
         <div id="hora"><b id="hora-b">15:00</b></div>
         <div class="nota" id="nota1"><div class="med">iProfesional</div><p>«…con <mark id="m1">alrededor de 70 u 80 ventas diarias</mark>, con un ticket promedio cercano a $4.000»</p><div class="fe">01/08/2026 · sobre los puntos de venta de la propia empresa</div></div>
+        <div class="nota" id="nota2"><div class="med">La Nación</div><p>El emprendedor de Balcarce que facturó $32 millones el primer mes <mark id="m2">también comercializa máquinas expendedoras importadas</mark>.</p><div class="fe">19/06/2026 · resumen de la nota, la frase marcada es textual</div></div>
         <div class="sello" id="sello2"><small id="s2s">SE PAGA EN 6–8 MESES</small><span id="s2b">EN EL MEJOR CASO</span></div>
         <div class="ticket" id="mes">
           <div class="tt">UN MES · 25 VENTAS POR DÍA</div>
@@ -217,13 +218,13 @@
       ];
 
       // ── RELOJ: 3 tramos [desde, hasta, ventas por día, giro de aguja desde, giro hasta]
-      const RL = [[T.entonces + 0.2, T.invente, 78, T.cada18, T.todos + 0.8], [T.normal + 0.2, T.factura, 25, T.normal + 0.6, T.factura], [T.mediaHora - 0.1, T.antes, 50, T.mediaHora + 0.3, T.antes - 0.3]];
+      const RL = [[T.entonces + 0.2, T.invente, 78, T.cada18, T.todos + 0.8], [T.normal + 0.2, T.factura - 0.3, 25, T.normal + 0.6, T.factura - 0.4], [T.mediaHora - 0.1, T.antes, 50, T.mediaHora + 0.3, T.antes - 0.3]];
       const svg = $("reloj-svg"); const NS = "http://www.w3.org/2000/svg";
       const ring = document.createElementNS(NS, "circle"); ring.setAttribute("r", 360); ring.setAttribute("fill", "rgba(11,12,14,.78)"); ring.setAttribute("stroke", "rgba(191,196,204,.35)"); ring.setAttribute("stroke-width", 4); svg.appendChild(ring);
       for (let h = 0; h < 24; h++) { const a = h / 24 * 2 * Math.PI; const l = document.createElementNS(NS, "line"); const r1 = h % 6 ? 330 : 312;
         l.setAttribute("x1", Math.sin(a) * r1); l.setAttribute("y1", -Math.cos(a) * r1); l.setAttribute("x2", Math.sin(a) * 350); l.setAttribute("y2", -Math.cos(a) * 350); l.setAttribute("stroke", "#9299A3"); l.setAttribute("stroke-width", h % 6 ? 3 : 6); svg.appendChild(l); }
       const puntos = []; for (let k = 0; k < 78; k++) { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", 0); c.setAttribute("fill", "#00CFFF"); svg.appendChild(c); puntos.push(c); }
-      const aguja = document.createElementNS(NS, "line"); aguja.setAttribute("x1", 0); aguja.setAttribute("y1", 0); aguja.setAttribute("x2", 0); aguja.setAttribute("y2", -300); aguja.setAttribute("stroke", "#fff"); aguja.setAttribute("stroke-width", 8); aguja.setAttribute("stroke-linecap", "round"); svg.appendChild(aguja);
+      const aguja = document.createElementNS(NS, "line"); aguja.setAttribute("x1", 0); aguja.setAttribute("y1", -235); aguja.setAttribute("x2", 0); aguja.setAttribute("y2", -300); aguja.setAttribute("stroke", "#fff"); aguja.setAttribute("stroke-width", 8); aguja.setAttribute("stroke-linecap", "round"); svg.appendChild(aguja);
       const HORAS = [[T.tarde, "15:00"], [T.manana, "03:00"], [T.domingo, "DOMINGO"], [T.enero, "ENERO"], [T.todos, "TODOS LOS DÍAS"]];
       function reloj(t) {
         const r = RL.find((x) => t >= x[0] - 0.05 && t < x[1]); const R = $("reloj");
@@ -268,6 +269,8 @@
         // nota de la empresa y sello «mejor caso»
         const un = env(t, T.invente + 0.4, T.osea, 0.4, 0.3); $("nota1").style.opacity = un; $("nota1").style.transform = `rotate(-2deg) translateY(${(1 - eo(clamp((t - T.invente - 0.4) / 0.5))) * 60}px)`;
         $("m1").style.setProperty("--m", (eo(clamp((t - T.v7080) / 0.8)) * 100) + "%");
+        const un2 = env(t, T.nota + 0.2, T.segundo - 0.1, 0.4, 0.3); $("nota2").style.opacity = un2; $("nota2").style.transform = `rotate(1.5deg) translateY(${(1 - eo(clamp((t - T.nota - 0.2) / 0.5))) * 60}px)`;
+        $("m2").style.setProperty("--m", (eo(clamp((t - T.tambien) / 0.9)) * 100) + "%");
         const u2 = env(t, T.osea, T.normal - 0.1, 0.3, 0.3); const S2 = $("sello2"); S2.style.opacity = u2; S2.style.top = "640px";
         const fl = clamp((t - T.mejor) / 0.4); S2.style.transform = `translateX(-50%) rotate(-6deg) rotateX(${fl < 0.5 ? fl * 180 : (fl - 1) * 180}deg)`;
         $("s2s").style.display = "block"; $("s2b").textContent = fl < 0.5 ? "SE PAGA SOLA" : "EN EL MEJOR CASO"; $("s2s").textContent = fl < 0.5 ? "LA PROMESA" : "LOS 6–8 MESES SON"; S2.style.background = fl < 0.5 ? "rgba(201,52,60,.92)" : "rgba(0,87,217,.95)";
